@@ -43,7 +43,7 @@ footer{background:#430818;color:#e9f5ed;text-align:center;padding:24px 6%;font-s
  <div class="tile" id="notices"><div class="ico">📢</div><h3>Notices</h3><p>School announcements and important updates will appear here.</p></div>
  <div class="tile"><div class="ico">👩‍🏫</div><h3>Teacher Corner</h3><p>Staff resources and classroom tools for authorized teachers.</p></div>
 </div></section>
-<section id="login"><div class="section-title"><h2>School Login</h2><p>Choose your portal</p></div><div class="login-wrap">
+<section id="login"><div class="section-title"><h2>School Login</h2><p>Student portal</p></div><div class="login-wrap">
  <div class="tabs"><button class="tab active" type="button" data-role="Student">Student</button></div>
  <form id="loginForm">
     <label>Mobile Number<input id="phoneNumber" type="tel" value="+91" placeholder="+91XXXXXXXXXX" autocomplete="tel" required></label>
@@ -52,52 +52,34 @@ footer{background:#430818;color:#e9f5ed;text-align:center;padding:24px 6%;font-s
     <button class="btn" id="sendOtpButton" type="button">Send OTP</button>
     <button class="btn secondary" id="verifyOtpButton" type="button">Verify OTP</button>
   </form>
-  <div class="notice" id="loginMessage" role="status">Phone verification setup. Use only an approved test number until school staff approve the system.</div>
-  <p class="note">Phone OTP verifies control of a phone number only. Student access to school records will be enabled only after school staff approve the student account and secure backend rules.</p>
+  <div class="notice" id="loginMessage" role="status">Phone verification setup. Use only approved test numbers until the school-approved secure account system is ready.</div>
+  <p class="note">Phone OTP verifies control of a phone number only. It does not by itself confirm student identity or authorize access to school records.</p>
 </div></section>
-
-
 <section id="student-registration">
-  <div class="section-title">
-    <h2>Student Registration</h2>
-    <p>Registration form preview for school-approved use</p>
-  </div>
+  <div class="section-title"><h2>Student Registration</h2><p>Registration form preview</p></div>
   <div class="login-wrap">
     <form id="registrationForm">
       <label>Student Name<input id="regName" type="text" placeholder="Enter student name" required></label>
-      <label>Standard<select id="regStandard" required>
-        <option value="">Select standard</option>
-        <option>Nursery</option><option>Jr. KG</option><option>Sr. KG</option>
-        <option>1st</option><option>2nd</option><option>3rd</option><option>4th</option>
-        <option>5th</option><option>6th</option><option>7th</option><option>8th</option>
-        <option>9th</option><option>10th</option>
-      </select></label>
-      <label>Division<select id="regDivision" required>
-        <option value="">Select division</option><option>A</option><option>B</option><option>C</option>
-      </select></label>
+      <label>Standard<select id="regStandard" required><option value="">Select standard</option><option>Nursery</option><option>Jr. KG</option><option>Sr. KG</option><option>1st</option><option>2nd</option><option>3rd</option><option>4th</option><option>5th</option><option>6th</option><option>7th</option><option>8th</option><option>9th</option><option>10th</option></select></label>
+      <label>Division<select id="regDivision" required><option value="">Select division</option><option>A</option><option>B</option><option>C</option></select></label>
       <label>Parent / Guardian Mobile Number<input id="regMobile" type="tel" inputmode="numeric" placeholder="10-digit mobile number" pattern="[0-9]{10}" required></label>
       <button class="btn" type="submit">Preview Registration</button>
     </form>
-    <div class="notice" id="registrationMessage" role="status">Demo only: this form does not save or send student information. Do not enter real student details until the school-approved secure system is ready.</div>
-    <p class="note">Use fictional test details only. Real student registration needs a secure, school-approved system with parent/guardian consent and staff access controls.</p>
+    <div class="notice" id="registrationMessage" role="status">Demo only: this form does not save or send student information. Use fictional details only.</div>
+    <p class="note">Real student registration should only be enabled after the school has an approved secure backend, staff access controls and applicable parent/guardian consent.</p>
   </div>
 </section>
-
 <section id="student-dashboard">
-  <div class="section-title">
-    <h2>Student Dashboard Preview</h2>
-    <p>A preview of the student portal. School records are not connected.</p>
-  </div>
+  <div class="section-title"><h2>Student Dashboard Preview</h2><p>Fictional demo information only. No school records are connected.</p></div>
   <div class="grid">
-    <div class="tile"><div class="ico">👤</div><h3>My Profile</h3><p>Student name, standard and division will appear here after secure setup.</p><p><strong>Status:</strong> Not connected</p></div>
-    <div class="tile"><div class="ico">📅</div><h3>My Attendance</h3><p>Authorized attendance records will appear here after secure setup.</p><p><strong>Status:</strong> Not connected</p></div>
-    <div class="tile"><div class="ico">📘</div><h3>My Results</h3><p>Verified exam results and report cards will appear here after secure setup.</p><p><strong>Status:</strong> Not connected</p></div>
-    <div class="tile"><div class="ico">💳</div><h3>My Fees</h3><p>Fee status and receipts will appear here after secure payment and database setup.</p><p><strong>Status:</strong> Not connected</p></div>
-    <div class="tile"><div class="ico">📢</div><h3>School Notices</h3><p>School-approved announcements will appear here.</p><p><strong>Status:</strong> Not connected</p></div>
+    <div class="tile"><div class="ico">👤</div><h3>My Profile</h3><p>Name: Demo Student</p><p>Standard: 10th · Division: A</p></div>
+    <div class="tile"><div class="ico">📅</div><h3>My Attendance</h3><p>Status: Present (demo)</p></div>
+    <div class="tile"><div class="ico">📘</div><h3>My Results</h3><p>Status: Demo Only</p></div>
+    <div class="tile"><div class="ico">💳</div><h3>My Fees</h3><p>Status: Demo Only</p></div>
+    <div class="tile"><div class="ico">📢</div><h3>School Notices</h3><p>Demo Notice</p></div>
   </div>
-  <div class="notice">Dashboard preview only. It does not show real student information, verify accounts, or connect to school records.</div>
+  <div class="notice">These values are sample placeholders, not actual student information. Dashboard is not connected to Firestore.</div>
 </section>
-
 </main>
 <footer><p><strong>TWINKLE STAR ENGLISH HIGH SCHOOL</strong></p><p>Palghar, Maharashtra, India</p><p>Official contact details will be added after school verification.</p></footer>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
@@ -120,8 +102,6 @@ const role = 'Student';
 let confirmationResult = null;
 let recaptchaVerifier = null;
 
-document.querySelectorAll('.tab').forEach(btn => btn.classList.add('active'));
-
 function setupRecaptcha() {
   if (!recaptchaVerifier) {
     recaptchaVerifier = new firebase.auth.RecaptchaVerifier('recaptcha-container', { size: 'normal' });
@@ -132,6 +112,7 @@ function setupRecaptcha() {
 document.getElementById('sendOtpButton').addEventListener('click', async () => {
   const phone = document.getElementById('phoneNumber').value.trim();
   const message = document.getElementById('loginMessage');
+  // Correct international phone-number validation regex:
   if (!/^\+[1-9]\d{7,14}$/.test(phone)) {
     message.textContent = 'Enter a valid phone number with country code, for example +91XXXXXXXXXX.';
     return;
@@ -162,8 +143,7 @@ document.getElementById('verifyOtpButton').addEventListener('click', async () =>
   }
   try {
     await confirmationResult.confirm(code);
-    message.textContent = 'Phone verified successfully. School account and ' + role +
-      ' access are NOT approved or connected yet. Do not use school records until staff finish secure account authorization.';
+    message.textContent = 'Phone verified successfully. This does not yet authorize access to student records.';
     document.getElementById('otpCode').value = '';
   } catch (error) {
     message.textContent = 'OTP verification failed: ' + (error.message || 'Check the code and try again.');
@@ -171,11 +151,10 @@ document.getElementById('verifyOtpButton').addEventListener('click', async () =>
 });
 
 document.getElementById('loginForm').addEventListener('submit', e => e.preventDefault());
-
 document.getElementById('registrationForm').addEventListener('submit', e => {
   e.preventDefault();
   document.getElementById('registrationMessage').textContent =
-    'Preview only: no student information was saved or sent. Secure registration will be enabled after school approval and backend security setup.';
+    'Preview only: no student information was saved or sent.';
   document.getElementById('registrationForm').reset();
 });
 </script>
