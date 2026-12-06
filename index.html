@@ -138,7 +138,7 @@ function setupRecaptcha() {
 document.getElementById('sendOtpButton').addEventListener('click', async () => {
   const phone = document.getElementById('phoneNumber').value.trim();
   const message = document.getElementById('loginMessage');
-  if (!/^\\+[1-9]\\d{7,14}$/.test(phone)) {
+  if (!/^\+[1-9]\d{7,14}$/.test(phone)) {
     message.textContent = 'Enter a valid phone number with country code, for example +91XXXXXXXXXX.';
     return;
   }
@@ -162,7 +162,7 @@ document.getElementById('verifyOtpButton').addEventListener('click', async () =>
     message.textContent = 'First tap Send OTP.';
     return;
   }
-  if (!/^\\d{6}$/.test(code)) {
+  if (!/^\d{6}$/.test(code)) {
     message.textContent = 'Enter the 6-digit OTP.';
     return;
   }
