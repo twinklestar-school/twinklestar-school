@@ -46,21 +46,14 @@ footer{background:#430818;color:#e9f5ed;text-align:center;padding:24px 6%;font-s
 <section id="login"><div class="section-title"><h2>School Login</h2><p>Choose your portal</p></div><div class="login-wrap">
  <div class="tabs"><button class="tab active" type="button" data-role="Student">Student</button><button class="tab" type="button" data-role="Teacher">Teacher</button><button class="tab" type="button" data-role="Admin">Admin</button></div>
  <form id="loginForm">
-    <label>Standard<select id="standard" required>
-      <option value="">Select standard</option>
-      <option>Nursery</option><option>Jr. KG</option><option>Sr. KG</option>
-      <option>1st</option><option>2nd</option><option>3rd</option><option>4th</option>
-      <option>5th</option><option>6th</option><option>7th</option><option>8th</option>
-      <option>9th</option><option>10th</option>
-    </select></label>
-    <label>Division<select id="division" required>
-      <option value="">Select division</option><option>A</option><option>B</option><option>C</option>
-    </select></label>
-    <label>Password<input id="studentPassword" required type="password" placeholder="Enter password" autocomplete="current-password"></label>
-    <button class="btn" type="submit">Student Login</button>
+    <label>Mobile Number<input id="phoneNumber" type="tel" value="+91" placeholder="+91XXXXXXXXXX" autocomplete="tel" required></label>
+    <label>One-Time Password (OTP)<input id="otpCode" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="Enter OTP" maxlength="6"></label>
+    <div id="recaptcha-container" style="grid-column:1/-1"></div>
+    <button class="btn" id="sendOtpButton" type="button">Send OTP</button>
+    <button class="btn secondary" id="verifyOtpButton" type="button">Verify OTP</button>
   </form>
- <div class="notice" id="loginMessage" role="status">Student login preview only: secure sign-in is not connected. Do not enter real student details or passwords.</div>
- <p class="note">This is only the student login screen design. Real student accounts, attendance, marks and fees require a school-approved secure backend. Do not enter actual student details or passwords here.</p>
+  <div class="notice" id="loginMessage" role="status">Phone verification setup. Use only an approved test number until school staff approve the system.</div>
+  <p class="note">Phone OTP verifies control of a phone number only. It does not prove student identity or authorize Student, Teacher or Admin access. Real school records require staff-approved account mapping and secure backend rules.</p>
 </div></section>
 
 
@@ -107,25 +100,90 @@ footer{background:#430818;color:#e9f5ed;text-align:center;padding:24px 6%;font-s
 
 </main>
 <footer><p><strong>TWINKLE STAR ENGLISH HIGH SCHOOL</strong></p><p>Palghar, Maharashtra, India</p><p>Official contact details will be added after school verification.</p></footer>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script>
-let role='Student';
-document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{
- document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
- btn.classList.add('active'); role=btn.dataset.role;
- document.getElementById('loginMessage').textContent=role+' portal selected. Demo preview only — secure school login is not connected.';
+const firebaseConfig = {
+  apiKey: "AIzaSyDm6ts72KnW-TiazZIwGaBtN91ajAIxUa8",
+  authDomain: "twinkle-star-school-77a50.firebaseapp.com",
+  projectId: "twinkle-star-school-77a50",
+  storageBucket: "twinkle-star-school-77a50.firebasestorage.app",
+  messagingSenderId: "979642625665",
+  appId: "1:979642625665:web:a436ae009d1f12391a6780"
+};
+
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+auth.useDeviceLanguage();
+
+let role = 'Student';
+let confirmationResult = null;
+let recaptchaVerifier = null;
+
+document.querySelectorAll('.tab').forEach(btn => btn.addEventListener('click', () => {
+  document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  role = btn.dataset.role;
+  document.getElementById('loginMessage').textContent =
+    role + ' selected. Phone OTP verifies the phone number only; it does not approve a school role.';
 }));
-document.getElementById('loginForm').addEventListener('submit',e=>{
- e.preventDefault();
- document.getElementById('loginMessage').textContent='This is a visual demo. Login is disabled until the school-approved secure system is configured.';
+
+function setupRecaptcha() {
+  if (!recaptchaVerifier) {
+    recaptchaVerifier = new firebase.auth.RecaptchaVerifier('recaptcha-container', { size: 'normal' });
+  }
+  return recaptchaVerifier.render();
+}
+
+document.getElementById('sendOtpButton').addEventListener('click', async () => {
+  const phone = document.getElementById('phoneNumber').value.trim();
+  const message = document.getElementById('loginMessage');
+  if (!/^\\+[1-9]\\d{7,14}$/.test(phone)) {
+    message.textContent = 'Enter a valid phone number with country code, for example +91XXXXXXXXXX.';
+    return;
+  }
+  try {
+    await setupRecaptcha();
+    confirmationResult = await auth.signInWithPhoneNumber(phone, recaptchaVerifier);
+    message.textContent = 'OTP sent if Firebase accepted this number. Enter the code and tap Verify OTP.';
+  } catch (error) {
+    message.textContent = 'Could not send OTP: ' + (error.message || 'Please check Firebase settings and try again.');
+    if (recaptchaVerifier) {
+      recaptchaVerifier.clear();
+      recaptchaVerifier = null;
+    }
+  }
 });
 
-document.getElementById('registrationForm').addEventListener('submit',e=>{
+document.getElementById('verifyOtpButton').addEventListener('click', async () => {
+  const code = document.getElementById('otpCode').value.trim();
+  const message = document.getElementById('loginMessage');
+  if (!confirmationResult) {
+    message.textContent = 'First tap Send OTP.';
+    return;
+  }
+  if (!/^\\d{6}$/.test(code)) {
+    message.textContent = 'Enter the 6-digit OTP.';
+    return;
+  }
+  try {
+    await confirmationResult.confirm(code);
+    message.textContent = 'Phone verified successfully. School account and ' + role +
+      ' access are NOT approved or connected yet. Do not use school records until staff finish secure account authorization.';
+    document.getElementById('otpCode').value = '';
+  } catch (error) {
+    message.textContent = 'OTP verification failed: ' + (error.message || 'Check the code and try again.');
+  }
+});
+
+document.getElementById('loginForm').addEventListener('submit', e => e.preventDefault());
+
+document.getElementById('registrationForm').addEventListener('submit', e => {
   e.preventDefault();
   document.getElementById('registrationMessage').textContent =
     'Preview only: no student information was saved or sent. Secure registration will be enabled after school approval and backend security setup.';
   document.getElementById('registrationForm').reset();
 });
-
 </script>
 </body>
 </html>
