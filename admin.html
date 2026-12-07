@@ -3,54 +3,69 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Twinkle Star School Admin</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Twinkle Star School | Admin</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#f7f3f4;color:#302329}
+body{margin:0;font-family:Arial,sans-serif;background:#f6f2f3;color:#34252a}
 header{background:#6b1028;color:white;padding:20px}
-main{max-width:1000px;margin:auto;padding:16px}
-.card{background:white;padding:17px;border-radius:12px;margin-bottom:16px;border:1px solid #eadfe2}
-h3{color:#430818}
-input,select{width:100%;padding:12px;margin:7px 0 14px;border:1px solid #ddcdd2;border-radius:8px;font-size:15px}
+header h2{margin:0}
+header p{margin:7px 0 0}
+main{max-width:1100px;margin:auto;padding:16px}
+.card{background:white;border:1px solid #eadfe2;border-radius:12px;padding:17px;margin-bottom:17px}
+h2,h3{color:#430818}
+input,select,textarea{width:100%;padding:12px;border:1px solid #dfd0d4;border-radius:8px;margin:7px 0 14px;font-size:15px;background:white}
+textarea{min-height:90px;resize:vertical}
 label{font-weight:bold;font-size:14px}
-button{background:#6b1028;color:white;border:0;padding:11px 14px;border-radius:8px;margin:3px;cursor:pointer}
-.secondary{background:#eee5e8;color:#430818}
-.danger{background:#b42323}
-table{width:100%;border-collapse:collapse;min-width:500px}
-th,td{padding:11px;border-bottom:1px solid #eadfe2;text-align:left}
-th{background:#f8eff2}
+button{background:#6b1028;color:white;border:0;border-radius:8px;padding:11px 14px;margin:3px;cursor:pointer}
+button.secondary{background:#eee5e8;color:#430818}
+button.danger{background:#b42323}
+nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}
+nav button{flex:1;min-width:110px}
+.section{display:none}
+.section.active{display:block}
 .table-wrap{overflow-x:auto}
-.notice{background:#fff4df;padding:13px;border-radius:8px;font-size:13px;line-height:1.5}
+table{width:100%;border-collapse:collapse;min-width:520px}
+th,td{padding:11px;border-bottom:1px solid #eadfe2;text-align:left}
+th{background:#f8eff2;color:#430818}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .stat{background:#f8eff2;padding:14px;border-radius:9px}
 .stat strong{display:block;font-size:23px;color:#6b1028;margin-top:6px}
-.actions{display:flex;flex-wrap:wrap;gap:5px}
+.notice{background:#fff4df;padding:13px;border-radius:8px;font-size:13px;line-height:1.5}
 .small{font-size:13px;color:#76666c}
-@media(min-width:650px){.grid{grid-template-columns:repeat(4,1fr)}}
+.actions{display:flex;flex-wrap:wrap;gap:5px}
+footer{text-align:center;padding:20px;color:#76666c}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
 
 <header>
 <h2>✦ Twinkle Star English High School</h2>
-<p>School Administration Panel</p>
+<p>Admin Dashboard | Maroon & White</p>
 </header>
 
 <main>
-<h2>Admin Dashboard</h2>
-<p class="small">Student Management • Attendance • Results</p>
+<h2>School Administration</h2>
 
-<section class="card">
+<nav>
+<button onclick="showSection('students')">Students</button>
+<button onclick="showSection('attendance')">Attendance</button>
+<button onclick="showSection('results')">Results</button>
+<button onclick="showSection('fees')">Fees</button>
+<button onclick="showSection('notices')">Notices</button>
+<button onclick="showSection('admins')">Admins</button>
+</nav>
+
+<!-- STUDENTS -->
+<section id="students" class="section active">
+<div class="card">
 <h3>Students Management</h3>
-<div class="grid">
 <div class="stat">Total Students<strong id="totalStudents">2</strong></div>
-<div class="stat">Management<strong>Demo</strong></div>
-</div>
+<h3 id="studentFormTitle">Add Student</h3>
 
-<h3 id="formTitle">Add Student</h3>
 <label>Student Name</label>
-<input id="studentName" placeholder="Enter student name">
+<input id="studentName" placeholder="Student name">
 
 <label>Class</label>
 <select id="studentClass">
@@ -69,42 +84,40 @@ th{background:#f8eff2}
 
 <div class="actions">
 <button onclick="saveStudent()">Save Student</button>
-<button class="secondary" onclick="cancelEdit()">Cancel</button>
+<button class="secondary" onclick="cancelStudentEdit()">Cancel</button>
 </div>
 
 <hr>
 <h3>Student Records</h3>
 <input id="studentSearch" placeholder="Search student..." oninput="renderStudents()">
-
 <div class="table-wrap">
 <table>
 <thead><tr><th>Name</th><th>Class</th><th>Division</th><th>Actions</th></tr></thead>
 <tbody id="studentList"></tbody>
 </table>
 </div>
+</div>
 </section>
 
-<section class="card">
+<!-- ATTENDANCE -->
+<section id="attendance" class="section">
+<div class="card">
 <h3>Daily Attendance</h3>
-
 <label>Date</label>
 <input type="date" id="attendanceDate">
-
 <label>Class</label>
-<select id="classSelect">
+<select id="attendanceClass">
 <option value="">Select Class</option>
 <option>Nursery</option><option>Jr. KG</option><option>Sr. KG</option>
 <option>1st</option><option>2nd</option><option>3rd</option>
 <option>4th</option><option>5th</option><option>6th</option>
 <option>7th</option><option>8th</option><option>9th</option><option>10th</option>
 </select>
-
 <label>Division</label>
-<select id="divisionSelect">
+<select id="attendanceDivision">
 <option value="">Select Division</option>
 <option>A</option><option>B</option><option>C</option>
 </select>
-
 <button onclick="loadAttendance()">Load Students</button>
 
 <div id="attendanceArea" style="display:none">
@@ -112,57 +125,43 @@ th{background:#f8eff2}
 <div class="stat">Present<strong id="presentCount">0</strong></div>
 <div class="stat">Absent<strong id="absentCount">0</strong></div>
 </div>
-
 <div class="table-wrap">
 <table>
 <thead><tr><th>Student</th><th>Status</th></tr></thead>
 <tbody id="attendanceList"></tbody>
 </table>
 </div>
-
-<div class="actions">
 <button onclick="markAll('Present')">All Present</button>
 <button class="secondary" onclick="markAll('Absent')">All Absent</button>
-<button onclick="saveAttendance()">Save Attendance</button>
+<button onclick="saveAttendance()">Save Demo Attendance</button>
 </div>
 </div>
-</section>
-
-<section class="card">
+<div class="card">
 <h3>Attendance Report</h3>
-<p id="attendanceReport" class="small">No attendance report yet.</p>
+<p id="attendanceReport" class="small">No report yet.</p>
+</div>
 </section>
 
-<section class="card">
+<!-- RESULTS -->
+<section id="results" class="section">
+<div class="card">
 <h3>Results / Marks Management</h3>
-
-<label>Select Student</label>
-<select id="resultStudent">
-<option value="">Select Student</option>
-</select>
-
+<label>Student</label>
+<select id="resultStudent"><option value="">Select Student</option></select>
 <label>Subject</label>
 <select id="resultSubject">
-<option>English</option>
-<option>Hindi</option>
-<option>Mathematics</option>
-<option>Science</option>
-<option>History</option>
-<option>Geography</option>
+<option>English</option><option>Hindi</option>
+<option>Mathematics</option><option>Science</option>
+<option>History</option><option>Geography</option>
 </select>
-
 <label>Maximum Marks</label>
 <input type="number" id="maxMarks" value="100" min="1">
-
 <label>Obtained Marks</label>
 <input type="number" id="obtainedMarks" min="0" placeholder="Enter marks">
-
 <button onclick="saveResult()">Save Demo Result</button>
-
 <div id="resultOutput" class="notice" style="display:none;margin-top:12px"></div>
-</section>
-
-<section class="card">
+</div>
+<div class="card">
 <h3>Results Report</h3>
 <div class="table-wrap">
 <table>
@@ -170,123 +169,163 @@ th{background:#f8eff2}
 <tbody id="resultsList"></tbody>
 </table>
 </div>
+</div>
+</section>
+
+<!-- FEES -->
+<section id="fees" class="section">
+<div class="card">
+<h3>Fees Management</h3>
+<label>Student</label>
+<select id="feeStudent"><option value="">Select Student</option></select>
+<label>Total Fees (₹)</label>
+<input type="number" id="totalFee" min="0" placeholder="Total fees">
+<label>Paid Amount (₹)</label>
+<input type="number" id="paidFee" min="0" placeholder="Paid amount">
+<button onclick="saveFee()">Save Demo Fee Record</button>
+<div id="feeOutput" class="notice" style="display:none;margin-top:12px"></div>
+</div>
+<div class="card">
+<h3>Fees Records</h3>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Student</th><th>Total</th><th>Paid</th><th>Balance</th></tr></thead>
+<tbody id="feeList"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<!-- NOTICES -->
+<section id="notices" class="section">
+<div class="card">
+<h3>School Notices</h3>
+<label>Notice Title</label>
+<input id="noticeTitle" placeholder="Enter notice title">
+<label>Notice Message</label>
+<textarea id="noticeMessage" placeholder="Write school notice"></textarea>
+<button onclick="addNotice()">Publish Demo Notice</button>
+</div>
+<div class="card">
+<h3>Published Notices</h3>
+<div id="noticeList">No notices yet.</div>
+</div>
+</section>
+
+<!-- ADMINS -->
+<section id="admins" class="section">
+<div class="card">
+<h3>Admin Accounts</h3>
+<p class="small">Demo display of the three planned school administrators.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Username</th><th>Role</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>admin1</td><td>Administrator</td><td>Demo only</td></tr>
+<tr><td>admin2</td><td>Administrator</td><td>Demo only</td></tr>
+<tr><td>admin3</td><td>Administrator</td><td>Demo only</td></tr>
+</tbody>
+</table>
+</div>
+<div class="notice">
+These are display-only demo accounts. No passwords or login system are implemented. Do not add passwords to this page.
+</div>
+</div>
 </section>
 
 <section class="card">
 <div class="notice">
-<strong>Important:</strong> This is a demo Admin Panel. Changes are temporary and reset when the page reloads. No real student records, attendance or marks are saved to Firebase. Do not enter real student information. Secure admin authorization is not enabled.
+<strong>Important – Demo Mode:</strong>
+All records on this page are temporary and reset when the page reloads. They are not stored in Firebase. Do not enter real student names, marks, attendance, phone numbers or fee details. Real school use requires a secure backend, server-side admin authorization, and review by authorized adult school staff.
 </div>
 </section>
-</main>
 
-<footer style="text-align:center;padding:20px;color:#76666c">
-© 2026 Twinkle Star English High School
-</footer>
+</main>
+<footer>© 2026 Twinkle Star English High School</footer>
 
 <script>
 let students=[
 {id:1,name:"Demo Student One",class:"10th",division:"A"},
 {id:2,name:"Demo Student Two",class:"9th",division:"B"}
 ];
+let nextId=3,editingId=null,attendance=[],results=[],fees=[],notices=[];
 
-let nextId=3;
-let editingId=null;
-let attendance=[];
-let results=[];
+function showSection(id){
+document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+}
 
 function renderStudents(){
-const search=document.getElementById("studentSearch").value.toLowerCase();
+const q=document.getElementById("studentSearch").value.toLowerCase();
 const list=document.getElementById("studentList");
 list.innerHTML="";
-
 students.filter(s=>
-s.name.toLowerCase().includes(search)||
-s.class.toLowerCase().includes(search)||
-s.division.toLowerCase().includes(search)
+s.name.toLowerCase().includes(q)||
+s.class.toLowerCase().includes(q)||
+s.division.toLowerCase().includes(q)
 ).forEach(s=>{
 const tr=document.createElement("tr");
 [s.name,s.class,s.division].forEach(v=>{
-const td=document.createElement("td");
-td.textContent=v;
-tr.appendChild(td);
+const td=document.createElement("td");td.textContent=v;tr.appendChild(td);
 });
 const td=document.createElement("td");
-const edit=document.createElement("button");
-edit.textContent="Edit";
-edit.onclick=()=>editStudent(s.id);
-const del=document.createElement("button");
-del.textContent="Delete";
-del.className="danger";
-del.onclick=()=>deleteStudent(s.id);
-td.append(edit,del);
-tr.appendChild(td);
-list.appendChild(tr);
+const edit=document.createElement("button");edit.textContent="Edit";edit.onclick=()=>editStudent(s.id);
+const del=document.createElement("button");del.textContent="Delete";del.className="danger";del.onclick=()=>deleteStudent(s.id);
+td.append(edit,del);tr.appendChild(td);list.appendChild(tr);
 });
-
 document.getElementById("totalStudents").textContent=students.length;
-updateResultStudents();
+updateStudentDropdowns();
 }
 
 function saveStudent(){
 const name=document.getElementById("studentName").value.trim();
 const cls=document.getElementById("studentClass").value;
 const div=document.getElementById("studentDivision").value;
-
-if(!name||!cls||!div){
-alert("Please fill all details.");
-return;
-}
-
+if(!name||!cls||!div){alert("Fill all student details.");return;}
 if(editingId!==null){
 const s=students.find(x=>x.id===editingId);
 if(s){s.name=name;s.class=cls;s.division=div;}
-alert("Demo student updated!");
-}else{
-students.push({id:nextId++,name,class:cls,division:div});
-alert("Demo student added!");
-}
-
-cancelEdit();
-renderStudents();
+}else{students.push({id:nextId++,name,class:cls,division:div});}
+cancelStudentEdit();renderStudents();
+alert("Demo student saved.");
 }
 
 function editStudent(id){
-const s=students.find(x=>x.id===id);
-if(!s)return;
+const s=students.find(x=>x.id===id);if(!s)return;
 editingId=id;
 document.getElementById("studentName").value=s.name;
 document.getElementById("studentClass").value=s.class;
 document.getElementById("studentDivision").value=s.division;
-document.getElementById("formTitle").textContent="Edit Student";
-window.scrollTo({top:0,behavior:"smooth"});
+document.getElementById("studentFormTitle").textContent="Edit Student";
+showSection("students");
+}
+
+function cancelStudentEdit(){
+editingId=null;
+document.getElementById("studentName").value="";
+document.getElementById("studentClass").value="";
+document.getElementById("studentDivision").value="";
+document.getElementById("studentFormTitle").textContent="Add Student";
 }
 
 function deleteStudent(id){
 if(!confirm("Delete this demo student?"))return;
 students=students.filter(s=>s.id!==id);
-if(editingId===id)cancelEdit();
 renderStudents();
 }
 
-function cancelEdit(){
-editingId=null;
-document.getElementById("studentName").value="";
-document.getElementById("studentClass").value="";
-document.getElementById("studentDivision").value="";
-document.getElementById("formTitle").textContent="Add Student";
-}
-
-function updateResultStudents(){
-const select=document.getElementById("resultStudent");
-const previous=select.value;
+function updateStudentDropdowns(){
+["resultStudent","feeStudent"].forEach(id=>{
+const select=document.getElementById(id);
+const old=select.value;
 select.innerHTML='<option value="">Select Student</option>';
 students.forEach(s=>{
 const op=document.createElement("option");
-op.value=s.id;
-op.textContent=s.name+" - "+s.class+" "+s.division;
+op.value=s.id;op.textContent=s.name+" - "+s.class+" "+s.division;
 select.appendChild(op);
 });
-if(students.some(s=>String(s.id)===previous))select.value=previous;
+if(students.some(s=>String(s.id)===old))select.value=old;
+});
 }
 
 const now=new Date();
@@ -294,119 +333,131 @@ document.getElementById("attendanceDate").value=
 new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10);
 
 function loadAttendance(){
-const cls=document.getElementById("classSelect").value;
-const div=document.getElementById("divisionSelect").value;
+const cls=document.getElementById("attendanceClass").value;
+const div=document.getElementById("attendanceDivision").value;
 if(!cls||!div){alert("Select class and division.");return;}
-
-const filtered=students.filter(s=>s.class===cls&&s.division===div);
-if(!filtered.length){alert("No students in this demo class.");return;}
-
-attendance=filtered.map(s=>({id:s.id,name:s.name,status:"Present"}));
+const found=students.filter(s=>s.class===cls&&s.division===div);
+if(!found.length){alert("No students in this demo class.");return;}
+attendance=found.map(s=>({id:s.id,name:s.name,status:"Present"}));
 document.getElementById("attendanceArea").style.display="block";
 renderAttendance();
 }
 
 function renderAttendance(){
-const list=document.getElementById("attendanceList");
-list.innerHTML="";
+const list=document.getElementById("attendanceList");list.innerHTML="";
 attendance.forEach((s,i)=>{
 const tr=document.createElement("tr");
-const name=document.createElement("td");
-name.textContent=s.name;
+const name=document.createElement("td");name.textContent=s.name;
 const td=document.createElement("td");
-const select=document.createElement("select");
+const sel=document.createElement("select");
 ["Present","Absent"].forEach(v=>{
-const op=document.createElement("option");
-op.value=v;op.textContent=v;select.appendChild(op);
+const op=document.createElement("option");op.value=v;op.textContent=v;sel.appendChild(op);
 });
-select.value=s.status;
-select.onchange=()=>{
-attendance[i].status=select.value;
-updateCounts();
-};
-td.appendChild(select);
-tr.append(name,td);
-list.appendChild(tr);
+sel.value=s.status;
+sel.onchange=()=>{attendance[i].status=sel.value;updateCounts();};
+td.appendChild(sel);tr.append(name,td);list.appendChild(tr);
 });
 updateCounts();
 }
 
 function updateCounts(){
-document.getElementById("presentCount").textContent=
-attendance.filter(s=>s.status==="Present").length;
-document.getElementById("absentCount").textContent=
-attendance.filter(s=>s.status==="Absent").length;
+document.getElementById("presentCount").textContent=attendance.filter(s=>s.status==="Present").length;
+document.getElementById("absentCount").textContent=attendance.filter(s=>s.status==="Absent").length;
 }
 
-function markAll(status){
-attendance.forEach(s=>s.status=status);
-renderAttendance();
-}
+function markAll(status){attendance.forEach(s=>s.status=status);renderAttendance();}
 
 function saveAttendance(){
 if(!attendance.length)return;
 const date=document.getElementById("attendanceDate").value;
-const cls=document.getElementById("classSelect").value;
-const div=document.getElementById("divisionSelect").value;
-if(!date){alert("Select date.");return;}
+if(!date){alert("Select a date.");return;}
 const p=attendance.filter(s=>s.status==="Present").length;
 const a=attendance.length-p;
 document.getElementById("attendanceReport").textContent=
-date+" | Class "+cls+" "+div+" | Present: "+p+" | Absent: "+a;
-alert("Demo attendance report created!");
+date+" | Present: "+p+" | Absent: "+a;
+alert("Demo attendance report created.");
 }
 
 function saveResult(){
 const id=Number(document.getElementById("resultStudent").value);
 const subject=document.getElementById("resultSubject").value;
 const max=Number(document.getElementById("maxMarks").value);
-const obtainedInput=document.getElementById("obtainedMarks").value;
-const obtained=Number(obtainedInput);
-const student=students.find(s=>s.id===id);
-
-if(!student||!max||max<1||obtainedInput===""||
-obtained<0||obtained>max){
-alert("Please enter valid student and marks.");
-return;
+const raw=document.getElementById("obtainedMarks").value;
+const obtained=Number(raw);
+const s=students.find(x=>x.id===id);
+if(!s||!max||max<1||raw===""||obtained<0||obtained>max){
+alert("Enter valid student and marks.");return;
 }
-
-const percentage=(obtained/max*100);
-const status=percentage>=35?"Pass":"Needs Improvement";
-
-const record={
-name:student.name,
-subject,
-obtained,
-max,
-percentage:percentage.toFixed(2),
-status
-};
-
-results.push(record);
-renderResults();
-
-const output=document.getElementById("resultOutput");
-output.style.display="block";
-output.textContent=
-student.name+" | "+subject+" | "+obtained+"/"+max+
-" | "+record.percentage+"% | "+status;
-
+const pct=obtained/max*100;
+const record={name:s.name,subject,obtained,max,pct:pct.toFixed(2),status:pct>=35?"Pass":"Needs Improvement"};
+results.push(record);renderResults();
+const out=document.getElementById("resultOutput");
+out.style.display="block";
+out.textContent=record.name+" | "+subject+" | "+obtained+"/"+max+" | "+record.pct+"% | "+record.status;
 document.getElementById("obtainedMarks").value="";
-alert("Demo result added to report!");
 }
 
 function renderResults(){
-const list=document.getElementById("resultsList");
-list.innerHTML="";
+const list=document.getElementById("resultsList");list.innerHTML="";
 results.forEach(r=>{
 const tr=document.createElement("tr");
-[r.name,r.subject,r.obtained+"/"+r.max,r.percentage+"%",r.status]
-.forEach(v=>{
-const td=document.createElement("td");
-td.textContent=v;
-tr.appendChild(td);
+[r.name,r.subject,r.obtained+"/"+r.max,r.pct+"%",r.status].forEach(v=>{
+const td=document.createElement("td");td.textContent=v;tr.appendChild(td);
 });
 list.appendChild(tr);
+});
+}
+
+function saveFee(){
+const id=Number(document.getElementById("feeStudent").value);
+const total=Number(document.getElementById("totalFee").value);
+const raw=document.getElementById("paidFee").value;
+const paid=Number(raw);
+const s=students.find(x=>x.id===id);
+if(!s||!Number.isFinite(total)||total<0||raw===""||!Number.isFinite(paid)||paid<0||paid>total){
+alert("Enter valid student and fee amounts.");return;
+}
+const record={id,name:s.name,total,paid,balance:total-paid};
+const index=fees.findIndex(f=>f.id===id);
+if(index>=0)fees[index]=record;else fees.push(record);
+renderFees();
+const out=document.getElementById("feeOutput");
+out.style.display="block";
+out.textContent=s.name+" | Total: ₹"+total+" | Paid: ₹"+paid+" | Balance: ₹"+record.balance;
+}
+
+function renderFees(){
+const list=document.getElementById("feeList");list.innerHTML="";
+fees.forEach(f=>{
+const tr=document.createElement("tr");
+[f.name,"₹"+f.total,"₹"+f.paid,"₹"+f.balance].forEach(v=>{
+const td=document.createElement("td");td.textContent=v;tr.appendChild(td);
+});
+list.appendChild(tr);
+});
+}
+
+function addNotice(){
+const title=document.getElementById("noticeTitle").value.trim();
+const message=document.getElementById("noticeMessage").value.trim();
+if(!title||!message){alert("Enter notice title and message.");return;}
+notices.unshift({title,message});
+document.getElementById("noticeTitle").value="";
+document.getElementById("noticeMessage").value="";
+renderNotices();
+}
+
+function renderNotices(){
+const list=document.getElementById("noticeList");list.innerHTML="";
+if(!notices.length){list.textContent="No notices yet.";return;}
+notices.forEach((n,i)=>{
+const box=document.createElement("div");
+box.className="card";
+const h=document.createElement("h3");h.textContent=n.title;
+const p=document.createElement("p");p.textContent=n.message;
+const del=document.createElement("button");del.textContent="Delete";del.className="danger";
+del.onclick=()=>{notices.splice(i,1);renderNotices();};
+box.append(h,p,del);list.appendChild(box);
 });
 }
 
