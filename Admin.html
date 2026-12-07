@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel | Twinkle Star School</title>
+
+<style>
+:root {
+  --maroon: #6b1028;
+  --deep: #430818;
+  --white: #ffffff;
+  --bg: #f7f3f4;
+  --border: #eadfe2;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: #302329;
+}
+header {
+  background: var(--maroon);
+  color: white;
+  padding: 22px 18px;
+}
+header h2 { margin: 0 0 8px; }
+header p { margin: 0; color: #f8e9ed; }
+.container {
+  max-width: 1000px;
+  margin: auto;
+  padding: 20px;
+}
+.notice {
+  background: white;
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--maroon);
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+h3 { color: var(--deep); }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+.card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+  min-height: 120px;
+}
+.card .symbol {
+  font-size: 28px;
+  margin-bottom: 12px;
+}
+.card h3 { margin: 0 0 7px; }
+.card p { color: #75666b; margin: 0; font-size: 14px; }
+.status {
+  background: #fff4df;
+  color: #704d00;
+  border-radius: 8px;
+  padding: 12px;
+  margin-top: 20px;
+  font-size: 14px;
+}
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #75666b;
+  font-size: 13px;
+}
+@media(min-width:650px) {
+  .grid { grid-template-columns: repeat(3, 1fr); }
+}
+</style>
+</head>
+
+<body>
+<header>
+  <h2>✦ Twinkle Star English High School</h2>
+  <p>School Administration Panel</p>
+</header>
+
+<main class="container">
+  <h2>Admin Dashboard</h2>
+  <p>Welcome to School Management System</p>
+
+  <div class="notice">
+    <strong>Admin Panel Preview</strong><br>
+    This is the initial dashboard design.
+    Secure administrator login is not enabled yet.
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="symbol">👨‍🎓</div>
+      <h3>Students</h3>
+      <p>Student records management</p>
+    </div>
+
+    <div class="card">
+      <div class="symbol">📅</div>
+      <h3>Attendance</h3>
+      <p>Daily attendance management</p>
+    </div>
+
+    <div class="card">
+      <div class="symbol">📊</div>
+      <h3>Results</h3>
+      <p>Marks and examination records</p>
+    </div>
+
+    <div class="card">
+      <div class="symbol">💳</div>
+      <h3>Fees</h3>
+      <p>School fee records</p>
+    </div>
+
+    <div class="card">
+      <div class="symbol">📢</div>
+      <h3>Notices</h3>
+      <p>School announcements</p>
+    </div>
+
+    <div class="card">
+      <div class="symbol">🛡️</div>
+      <h3>Admin Accounts</h3>
+      <p>Three authorized administrators</p>
+    </div>
+  </div>
+
+  <div class="status">
+    Demo design only. No real student information is stored or displayed.
+  </div>
+</main>
+
+<footer>
+  © 2026 Twinkle Star English High School
+</footer>
+</body>
+</html>
