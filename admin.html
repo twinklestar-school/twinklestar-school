@@ -8,140 +8,374 @@
 
 <style>
 :root {
-  --maroon: #6b1028;
-  --deep: #430818;
-  --white: #ffffff;
-  --bg: #f7f3f4;
-  --border: #eadfe2;
+  --maroon:#6b1028;
+  --deep:#430818;
+  --white:#fff;
+  --bg:#f7f3f4;
+  --border:#eadfe2;
 }
-* { box-sizing: border-box; }
+* {box-sizing:border-box}
 body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: var(--bg);
-  color: #302329;
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:#302329;
 }
 header {
-  background: var(--maroon);
-  color: white;
-  padding: 22px 18px;
+  background:var(--maroon);
+  color:white;
+  padding:20px;
 }
-header h2 { margin: 0 0 8px; }
-header p { margin: 0; color: #f8e9ed; }
+header h2 {margin:0 0 6px}
+header p {margin:0;color:#f8e9ed}
 .container {
-  max-width: 1000px;
-  margin: auto;
-  padding: 20px;
-}
-.notice {
-  background: white;
-  border: 1px solid var(--border);
-  border-left: 5px solid var(--maroon);
-  padding: 15px;
-  border-radius: 10px;
-  margin-bottom: 20px;
-  line-height: 1.5;
-}
-h3 { color: var(--deep); }
-.grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
+  max-width:1000px;
+  margin:auto;
+  padding:18px;
 }
 .card {
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 20px;
-  min-height: 120px;
+  background:white;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:16px;
+  margin-bottom:16px;
 }
-.card .symbol {
-  font-size: 28px;
-  margin-bottom: 12px;
+h2,h3 {color:var(--deep)}
+button {
+  background:var(--maroon);
+  color:white;
+  border:0;
+  padding:11px 15px;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:bold;
 }
-.card h3 { margin: 0 0 7px; }
-.card p { color: #75666b; margin: 0; font-size: 14px; }
+button.secondary {
+  background:#eee5e8;
+  color:var(--deep);
+}
+input,select {
+  width:100%;
+  padding:12px;
+  border:1px solid var(--border);
+  border-radius:8px;
+  margin:6px 0 12px;
+  font-size:15px;
+  background:white;
+}
+label {font-size:14px;font-weight:bold}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+}
+.stat {
+  background:#fff;
+  padding:15px;
+  border:1px solid var(--border);
+  border-radius:10px;
+}
+.stat strong {
+  display:block;
+  color:var(--maroon);
+  font-size:24px;
+  margin-top:7px;
+}
+.actions {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.table-wrap {overflow-x:auto}
+table {
+  width:100%;
+  border-collapse:collapse;
+  min-width:550px;
+}
+th,td {
+  padding:12px;
+  text-align:left;
+  border-bottom:1px solid var(--border);
+  font-size:14px;
+}
+th {background:#f8eff2;color:var(--deep)}
 .status {
-  background: #fff4df;
-  color: #704d00;
-  border-radius: 8px;
-  padding: 12px;
-  margin-top: 20px;
-  font-size: 14px;
+  font-weight:bold;
+  color:#247343;
 }
+.status.inactive {color:#a32b2b}
+.small {font-size:13px;color:#76666c}
+#studentForm {display:none}
 footer {
-  text-align: center;
-  padding: 25px;
-  color: #75666b;
-  font-size: 13px;
+  text-align:center;
+  padding:22px;
+  color:#76666c;
+  font-size:13px;
 }
 @media(min-width:650px) {
-  .grid { grid-template-columns: repeat(3, 1fr); }
+  .grid {grid-template-columns:repeat(4,1fr)}
 }
 </style>
 </head>
 
 <body>
+
 <header>
   <h2>✦ Twinkle Star English High School</h2>
   <p>School Administration Panel</p>
 </header>
 
 <main class="container">
-  <h2>Admin Dashboard</h2>
-  <p>Welcome to School Management System</p>
 
-  <div class="notice">
-    <strong>Admin Panel Preview</strong><br>
-    This is the initial dashboard design.
-    Secure administrator login is not enabled yet.
-  </div>
+  <h2>Students Management</h2>
+  <p class="small">Manage student records – Demo mode</p>
 
   <div class="grid">
-    <div class="card">
-      <div class="symbol">👨‍🎓</div>
-      <h3>Students</h3>
-      <p>Student records management</p>
+    <div class="stat">
+      Total Students
+      <strong id="total">2</strong>
     </div>
-
-    <div class="card">
-      <div class="symbol">📅</div>
-      <h3>Attendance</h3>
-      <p>Daily attendance management</p>
+    <div class="stat">
+      Active Students
+      <strong id="active">2</strong>
     </div>
-
-    <div class="card">
-      <div class="symbol">📊</div>
-      <h3>Results</h3>
-      <p>Marks and examination records</p>
+    <div class="stat">
+      Inactive Students
+      <strong id="inactive">0</strong>
     </div>
-
-    <div class="card">
-      <div class="symbol">💳</div>
-      <h3>Fees</h3>
-      <p>School fee records</p>
-    </div>
-
-    <div class="card">
-      <div class="symbol">📢</div>
-      <h3>Notices</h3>
-      <p>School announcements</p>
-    </div>
-
-    <div class="card">
-      <div class="symbol">🛡️</div>
-      <h3>Admin Accounts</h3>
-      <p>Three authorized administrators</p>
+    <div class="stat">
+      Classes
+      <strong>11</strong>
     </div>
   </div>
 
-  <div class="status">
-    Demo design only. No real student information is stored or displayed.
+  <section class="card">
+    <div class="actions">
+      <button onclick="showForm()">+ Add Student</button>
+      <button class="secondary" onclick="resetDemo()">Reset Demo</button>
+    </div>
+  </section>
+
+  <section class="card" id="studentForm">
+    <h3 id="formTitle">Add Student</h3>
+
+    <form onsubmit="saveStudent(event)">
+      <label>Student Name</label>
+      <input id="studentName" placeholder="Demo Student Name" required>
+
+      <label>Class</label>
+      <select id="studentClass" required>
+        <option value="">Select Class</option>
+        <option>Nursery</option>
+        <option>Jr. KG</option>
+        <option>Sr. KG</option>
+        <option>1st</option>
+        <option>2nd</option>
+        <option>3rd</option>
+        <option>4th</option>
+        <option>5th</option>
+        <option>6th</option>
+        <option>7th</option>
+        <option>8th</option>
+        <option>9th</option>
+        <option>10th</option>
+      </select>
+
+      <label>Division</label>
+      <select id="studentDivision" required>
+        <option value="">Select Division</option>
+        <option>A</option>
+        <option>B</option>
+        <option>C</option>
+      </select>
+
+      <label>Student Status</label>
+      <select id="studentStatus">
+        <option value="Active">Active</option>
+        <option value="Inactive">Inactive</option>
+      </select>
+
+      <div class="actions">
+        <button type="submit">Save Demo Student</button>
+        <button type="button" class="secondary"
+          onclick="hideForm()">Cancel</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="card">
+    <h3>Student Records</h3>
+
+    <input
+      id="search"
+      placeholder="Search student name or class..."
+      oninput="renderStudents()"
+    >
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Class</th>
+            <th>Division</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="studentList"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="card">
+    <strong>Demo / Security Notice</strong>
+    <p class="small">
+      This page stores temporary demo records only in browser memory.
+      It does not save data to Firebase or a server.
+      Do not enter real student information.
+      Secure admin authorization and backend are not enabled.
+    </p>
   </div>
+
 </main>
 
 <footer>
   © 2026 Twinkle Star English High School
 </footer>
+
+<script>
+let students = [
+  {
+    name:"Demo Student One",
+    standard:"10th",
+    division:"A",
+    status:"Active"
+  },
+  {
+    name:"Demo Student Two",
+    standard:"9th",
+    division:"B",
+    status:"Active"
+  }
+];
+
+let editIndex = -1;
+
+function showForm(index = -1) {
+  editIndex = index;
+  document.getElementById("studentForm").style.display = "block";
+  document.getElementById("formTitle").textContent =
+    index === -1 ? "Add Student" : "Edit Demo Student";
+
+  if(index !== -1) {
+    let s = students[index];
+    document.getElementById("studentName").value = s.name;
+    document.getElementById("studentClass").value = s.standard;
+    document.getElementById("studentDivision").value = s.division;
+    document.getElementById("studentStatus").value = s.status;
+  } else {
+    document.querySelector("#studentForm form").reset();
+  }
+
+  document.getElementById("studentForm")
+    .scrollIntoView({behavior:"smooth"});
+}
+
+function hideForm() {
+  document.getElementById("studentForm").style.display = "none";
+}
+
+function saveStudent(event) {
+  event.preventDefault();
+
+  let student = {
+    name:document.getElementById("studentName").value.trim(),
+    standard:document.getElementById("studentClass").value,
+    division:document.getElementById("studentDivision").value,
+    status:document.getElementById("studentStatus").value
+  };
+
+  if(editIndex === -1) {
+    students.push(student);
+  } else {
+    students[editIndex] = student;
+  }
+
+  hideForm();
+  renderStudents();
+}
+
+function renderStudents() {
+  let query = document.getElementById("search")
+    .value.toLowerCase();
+
+  let list = document.getElementById("studentList");
+  list.innerHTML = "";
+
+  students.forEach((s,index) => {
+    let searchable =
+      (s.name+" "+s.standard+" "+s.division).toLowerCase();
+
+    if(!searchable.includes(query)) return;
+
+    let row = document.createElement("tr");
+
+    [s.name,s.standard,s.division].forEach(value => {
+      let cell = document.createElement("td");
+      cell.textContent = value;
+      row.appendChild(cell);
+    });
+
+    let statusCell = document.createElement("td");
+    statusCell.textContent = s.status;
+    statusCell.className =
+      s.status === "Active" ? "status" : "status inactive";
+    row.appendChild(statusCell);
+
+    let actionCell = document.createElement("td");
+    let editButton = document.createElement("button");
+    editButton.textContent = "Edit";
+    editButton.className = "secondary";
+    editButton.onclick = () => showForm(index);
+    actionCell.appendChild(editButton);
+    row.appendChild(actionCell);
+
+    list.appendChild(row);
+  });
+
+  let activeCount = students.filter(
+    s => s.status === "Active"
+  ).length;
+
+  document.getElementById("total").textContent = students.length;
+  document.getElementById("active").textContent = activeCount;
+  document.getElementById("inactive").textContent =
+    students.length-activeCount;
+}
+
+function resetDemo() {
+  students = [
+    {
+      name:"Demo Student One",
+      standard:"10th",
+      division:"A",
+      status:"Active"
+    },
+    {
+      name:"Demo Student Two",
+      standard:"9th",
+      division:"B",
+      status:"Active"
+    }
+  ];
+  document.getElementById("search").value = "";
+  renderStudents();
+  hideForm();
+}
+
+renderStudents();
+</script>
+
 </body>
 </html>
