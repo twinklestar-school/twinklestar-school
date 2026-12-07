@@ -1,10 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Twinkle Star School Admin</title>
+
 <style>
 :root {
   --maroon:#6b1028;
@@ -25,7 +25,6 @@ header {
   padding:20px;
 }
 header h2 {margin:0 0 7px}
-header p {margin:0}
 main {
   max-width:1000px;
   margin:auto;
@@ -55,6 +54,7 @@ button {
   border:0;
   border-radius:8px;
   padding:11px 15px;
+  margin:3px;
   cursor:pointer;
   font-weight:bold;
 }
@@ -62,6 +62,7 @@ button.secondary {
   background:#eee5e8;
   color:var(--deep);
 }
+button.danger {background:#b42323}
 .grid {
   display:grid;
   grid-template-columns:repeat(2,1fr);
@@ -93,8 +94,6 @@ th,td {
 th {background:#f8eff2;color:var(--deep)}
 .actions {display:flex;gap:8px;flex-wrap:wrap}
 .small {font-size:13px;color:#76666c}
-.status-present {color:#247343;font-weight:bold}
-.status-absent {color:#b42323;font-weight:bold}
 .notice {
   background:#fff4df;
   padding:12px;
@@ -114,128 +113,293 @@ footer {
 </head>
 
 <body>
+
 <header>
   <h2>✦ Twinkle Star English High School</h2>
   <p>School Administration Panel</p>
 </header>
 
 <main>
-  <h2>Admin Dashboard</h2>
-  <p class="small">School Management System · Demo Mode</p>
+<h2>Admin Dashboard</h2>
+<p class="small">School Management System · Demo Mode</p>
 
-  <section class="card">
-    <h3>Students Management</h3>
-    <div class="grid">
-      <div class="stat">Total Students<strong>2</strong></div>
-      <div class="stat">Classes<strong>11</strong></div>
-    </div>
-    <p class="small">Demo student records</p>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr><th>Name</th><th>Class</th><th>Division</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Demo Student One</td><td>10th</td><td>A</td></tr>
-          <tr><td>Demo Student Two</td><td>9th</td><td>B</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
+<!-- STUDENTS MANAGEMENT -->
+<section class="card">
+<h3>Students Management</h3>
 
-  <section class="card">
-    <h3>Daily Attendance</h3>
+<div class="grid">
+  <div class="stat">
+    Total Students
+    <strong id="totalStudents">2</strong>
+  </div>
+  <div class="stat">
+    Classes
+    <strong>13</strong>
+  </div>
+</div>
 
-    <label>Attendance Date</label>
-    <input type="date" id="attendanceDate">
+<h3 id="formTitle">Add Student</h3>
 
-    <label>Select Class</label>
-    <select id="classSelect">
-      <option value="">Select Class</option>
-      <option>Nursery</option>
-      <option>Jr. KG</option>
-      <option>Sr. KG</option>
-      <option>1st</option>
-      <option>2nd</option>
-      <option>3rd</option>
-      <option>4th</option>
-      <option>5th</option>
-      <option>6th</option>
-      <option>7th</option>
-      <option>8th</option>
-      <option>9th</option>
-      <option>10th</option>
-    </select>
+<label>Student Name</label>
+<input id="studentName" placeholder="Enter student name">
 
-    <label>Select Division</label>
-    <select id="divisionSelect">
-      <option value="">Select Division</option>
-      <option>A</option>
-      <option>B</option>
-      <option>C</option>
-    </select>
+<label>Class</label>
+<select id="studentClass">
+  <option value="">Select Class</option>
+  <option>Nursery</option>
+  <option>Jr. KG</option>
+  <option>Sr. KG</option>
+  <option>1st</option>
+  <option>2nd</option>
+  <option>3rd</option>
+  <option>4th</option>
+  <option>5th</option>
+  <option>6th</option>
+  <option>7th</option>
+  <option>8th</option>
+  <option>9th</option>
+  <option>10th</option>
+</select>
 
-    <button onclick="loadAttendance()">Load Demo Students</button>
+<label>Division</label>
+<select id="studentDivision">
+  <option value="">Select Division</option>
+  <option>A</option>
+  <option>B</option>
+  <option>C</option>
+</select>
 
-    <div id="attendanceArea" style="display:none">
-      <h3>Mark Attendance</h3>
+<div class="actions">
+  <button onclick="saveStudent()">Save Student</button>
+  <button class="secondary" onclick="cancelEdit()">Cancel</button>
+</div>
 
-      <div class="grid">
-        <div class="stat">
-          Present
-          <strong id="presentCount">0</strong>
-        </div>
-        <div class="stat">
-          Absent
-          <strong id="absentCount">0</strong>
-        </div>
-      </div>
+<hr>
 
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Student Name</th>
-              <th>Attendance</th>
-            </tr>
-          </thead>
-          <tbody id="attendanceList"></tbody>
-        </table>
-      </div>
+<h3>Student Records</h3>
+<input id="studentSearch"
+placeholder="Search student by name or class..."
+oninput="renderStudents()">
 
-      <div class="actions">
-        <button onclick="markAll('Present')">All Present</button>
-        <button class="secondary" onclick="markAll('Absent')">All Absent</button>
-        <button onclick="saveAttendance()">Save Demo Attendance</button>
-      </div>
-    </div>
-  </section>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+  <th>Name</th>
+  <th>Class</th>
+  <th>Division</th>
+  <th>Actions</th>
+</tr>
+</thead>
+<tbody id="studentList"></tbody>
+</table>
+</div>
+</section>
 
-  <section class="card">
-    <h3>Attendance Report</h3>
-    <p id="report" class="small">No demo attendance saved yet.</p>
-  </section>
+<!-- DAILY ATTENDANCE -->
+<section class="card">
+<h3>Daily Attendance</h3>
 
-  <section class="card">
-    <div class="notice">
-      Demo only: Attendance is temporary and stays in this browser session.
-      It is not saved to Firebase. Do not enter real student information.
-      Secure Admin authorization is not enabled.
-    </div>
-  </section>
+<label>Attendance Date</label>
+<input type="date" id="attendanceDate">
+
+<label>Select Class</label>
+<select id="classSelect">
+  <option value="">Select Class</option>
+  <option>Nursery</option>
+  <option>Jr. KG</option>
+  <option>Sr. KG</option>
+  <option>1st</option>
+  <option>2nd</option>
+  <option>3rd</option>
+  <option>4th</option>
+  <option>5th</option>
+  <option>6th</option>
+  <option>7th</option>
+  <option>8th</option>
+  <option>9th</option>
+  <option>10th</option>
+</select>
+
+<label>Select Division</label>
+<select id="divisionSelect">
+  <option value="">Select Division</option>
+  <option>A</option>
+  <option>B</option>
+  <option>C</option>
+</select>
+
+<button onclick="loadAttendance()">Load Demo Students</button>
+
+<div id="attendanceArea" style="display:none">
+<h3>Mark Attendance</h3>
+
+<div class="grid">
+  <div class="stat">
+    Present
+    <strong id="presentCount">0</strong>
+  </div>
+  <div class="stat">
+    Absent
+    <strong id="absentCount">0</strong>
+  </div>
+</div>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+  <th>Student Name</th>
+  <th>Attendance</th>
+</tr>
+</thead>
+<tbody id="attendanceList"></tbody>
+</table>
+</div>
+
+<div class="actions">
+  <button onclick="markAll('Present')">All Present</button>
+  <button class="secondary" onclick="markAll('Absent')">All Absent</button>
+  <button onclick="saveAttendance()">Save Demo Attendance</button>
+</div>
+</div>
+</section>
+
+<section class="card">
+<h3>Attendance Report</h3>
+<p id="report" class="small">No demo attendance saved yet.</p>
+</section>
+
+<section class="card">
+<div class="notice">
+  Demo only: Student and attendance changes are temporary.
+  They are not saved to Firebase. Do not enter real student
+  information. Secure Admin authorization is not enabled.
+</div>
+</section>
+
 </main>
 
-<footer>
-  © 2026 Twinkle Star English High School
-</footer>
+<footer>© 2026 Twinkle Star English High School</footer>
 
 <script>
-const demoStudents = [
-  {name:"Demo Student One",class:"10th",division:"A"},
-  {name:"Demo Student Two",class:"9th",division:"B"}
+let students = [
+  {id:1,name:"Demo Student One",class:"10th",division:"A"},
+  {id:2,name:"Demo Student Two",class:"9th",division:"B"}
 ];
 
+let nextId = 3;
+let editingId = null;
 let attendance = [];
+
+function renderStudents() {
+  const search = document.getElementById("studentSearch")
+    .value.toLowerCase();
+
+  const list = document.getElementById("studentList");
+  list.innerHTML = "";
+
+  const filtered = students.filter(s =>
+    s.name.toLowerCase().includes(search) ||
+    s.class.toLowerCase().includes(search) ||
+    s.division.toLowerCase().includes(search)
+  );
+
+  filtered.forEach(s => {
+    const row = document.createElement("tr");
+
+    [s.name,s.class,s.division].forEach(value => {
+      const cell = document.createElement("td");
+      cell.textContent = value;
+      row.appendChild(cell);
+    });
+
+    const actionCell = document.createElement("td");
+
+    const editButton = document.createElement("button");
+    editButton.textContent = "Edit";
+    editButton.onclick = () => editStudent(s.id);
+
+    const deleteButton = document.createElement("button");
+    deleteButton.textContent = "Delete";
+    deleteButton.className = "danger";
+    deleteButton.onclick = () => deleteStudent(s.id);
+
+    actionCell.append(editButton,deleteButton);
+    row.appendChild(actionCell);
+    list.appendChild(row);
+  });
+
+  document.getElementById("totalStudents").textContent =
+    students.length;
+}
+
+function saveStudent() {
+  const name = document.getElementById("studentName").value.trim();
+  const cls = document.getElementById("studentClass").value;
+  const div = document.getElementById("studentDivision").value;
+
+  if(!name || !cls || !div) {
+    alert("Please fill all student details.");
+    return;
+  }
+
+  if(editingId !== null) {
+    const student = students.find(s => s.id === editingId);
+    if(student) {
+      student.name = name;
+      student.class = cls;
+      student.division = div;
+    }
+    alert("Demo student updated!");
+  } else {
+    students.push({
+      id:nextId++,
+      name:name,
+      class:cls,
+      division:div
+    });
+    alert("Demo student added!");
+  }
+
+  cancelEdit();
+  renderStudents();
+}
+
+function editStudent(id) {
+  const student = students.find(s => s.id === id);
+  if(!student) return;
+
+  editingId = id;
+
+  document.getElementById("studentName").value = student.name;
+  document.getElementById("studentClass").value = student.class;
+  document.getElementById("studentDivision").value = student.division;
+
+  document.getElementById("formTitle").textContent = "Edit Student";
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function deleteStudent(id) {
+  if(!confirm("Delete this demo student?")) return;
+
+  students = students.filter(s => s.id !== id);
+
+  if(editingId === id) cancelEdit();
+
+  renderStudents();
+}
+
+function cancelEdit() {
+  editingId = null;
+
+  document.getElementById("studentName").value = "";
+  document.getElementById("studentClass").value = "";
+  document.getElementById("studentDivision").value = "";
+
+  document.getElementById("formTitle").textContent = "Add Student";
+}
 
 const today = new Date();
 const localDate = new Date(
@@ -253,7 +417,7 @@ function loadAttendance() {
     return;
   }
 
-  const filtered = demoStudents.filter(
+  const filtered = students.filter(
     s => s.class === cls && s.division === div
   );
 
@@ -264,6 +428,7 @@ function loadAttendance() {
   }
 
   attendance = filtered.map(s => ({
+    id:s.id,
     name:s.name,
     status:"Present"
   }));
@@ -293,14 +458,14 @@ function renderAttendance() {
     });
 
     select.value = s.status;
+
     select.onchange = () => {
       attendance[index].status = select.value;
       updateCounts();
     };
 
     statusCell.appendChild(select);
-    row.appendChild(nameCell);
-    row.appendChild(statusCell);
+    row.append(nameCell,statusCell);
     list.appendChild(row);
   });
 
@@ -346,6 +511,9 @@ function saveAttendance() {
 
   alert("Demo attendance saved for this page session!");
 }
+
+renderStudents();
 </script>
+
 </body>
-</html>
+  </html>
