@@ -7,601 +7,302 @@
 <title>Twinkle Star English High School</title>
 
 <style>
-:root {
-  --green:#6b1028;
-  --deep:#430818;
-  --mint:#fff4df;
-  --ink:#3a2028;
-  --muted:#78656b;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
 }
-* {box-sizing:border-box}
+
 body {
-  margin:0;
-  font-family:Arial,sans-serif;
-  color:var(--ink);
-  background:#f6faf7;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #350713, #761b35, #26040e);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
 }
-header {
-  background:linear-gradient(120deg,var(--deep),#7d1d39);
-  color:white;
-  padding:18px 6%;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:18px;
-  flex-wrap:wrap;
+
+.container {
+  width: 100%;
+  max-width: 430px;
+  background: #fffaf2;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 15px 50px #16000880;
 }
-.brand {display:flex;align-items:center;gap:12px}
+
+.header {
+  background: #570e25;
+  color: #fff;
+  text-align: center;
+  padding: 30px 20px;
+  border-bottom: 4px solid #d5ad55;
+}
+
 .logo {
-  width:48px;height:48px;border-radius:15px;
-  background:#fff4df;color:var(--green);
-  border:2px solid #d4af37;
-  display:grid;place-items:center;font-size:25px;
+  width: 65px;
+  height: 65px;
+  border: 2px solid #e6c36e;
+  border-radius: 50%;
+  margin: auto auto 12px;
+  display: grid;
+  place-items: center;
+  color: #e6c36e;
+  font-size: 32px;
 }
-.brand h1 {font-size:19px;margin:0}
-.brand p {font-size:12px;margin:4px 0 0}
-nav {display:flex;gap:8px;flex-wrap:wrap}
-nav a {
-  color:white;text-decoration:none;
-  font-size:13px;padding:9px;
+
+.header h1 {
+  font-size: 22px;
+  color: #f1d58c;
 }
-.hero {
-  padding:64px 6%;
-  background:#fff4df;
-  display:grid;
-  grid-template-columns:1.3fr .7fr;
-  gap:28px;align-items:center;
+
+.header p {
+  margin-top: 8px;
+  font-size: 13px;
 }
-.hero h2 {font-size:clamp(30px,5vw,52px)}
-.hero p {color:var(--muted);line-height:1.7}
-.actions {display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
-.btn {
-  border:1px solid #d4af37;border-radius:10px;
-  padding:12px 17px;font-weight:bold;
-  cursor:pointer;background:var(--green);color:white;
+
+.content {
+  padding: 28px 25px;
 }
-.btn.secondary {background:white;color:var(--green)}
-.hero-card,.tile,.login-wrap {
-  background:white;border:1px solid #ead8bd;
-  border-radius:18px;padding:22px;
+
+.content h2 {
+  text-align: center;
+  color: #570e25;
+  margin-bottom: 20px;
 }
-.hero-card {background:#fffdf7}
-section {padding:44px 6%}
-.section-title {text-align:center;margin-bottom:25px}
-.section-title h2 {font-size:28px}
-.grid {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:16px;
+
+.tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 25px;
 }
-.tile h3 {margin:10px 0}
-.tile p {
-  color:var(--muted);font-size:14px;line-height:1.55;
+
+.tabs button {
+  flex: 1;
+  padding: 13px;
+  border: 1px solid #8a314b;
+  background: white;
+  color: #570e25;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
 }
-.login-wrap {max-width:780px;margin:auto}
-.tabs {margin-bottom:20px}
-.tab {
-  padding:10px 14px;border:1px solid #d4af37;
-  border-radius:9px;background:var(--green);color:white;
+
+.tabs button.active {
+  background: #570e25;
+  color: #f1d58c;
 }
-form {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:14px;
+
+label {
+  display: block;
+  color: #570e25;
+  font-weight: bold;
+  margin: 15px 0 8px;
 }
-label {font-size:13px;font-weight:bold}
-input,select {
-  width:100%;margin-top:6px;padding:12px;
-  border:1px solid #e4d4bf;border-radius:9px;
-  font-size:14px;
+
+input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #d4c4b0;
+  border-radius: 9px;
+  outline: none;
+  font-size: 15px;
+  background: white;
 }
-form button {grid-column:1/-1;justify-self:start}
+
+input:focus {
+  border-color: #a77b28;
+  box-shadow: 0 0 0 2px #d5ad5530;
+}
+
+.password-box {
+  position: relative;
+}
+
+.password-box input {
+  padding-right: 75px;
+}
+
+.show-btn {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: none;
+  color: #781c37;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.login-btn {
+  width: 100%;
+  padding: 15px;
+  margin-top: 25px;
+  background: #650f2a;
+  color: #f3d58b;
+  border: 2px solid #d5ad55;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.login-btn:active {
+  transform: scale(.98);
+}
+
 .notice {
-  background:var(--mint);
-  border-left:4px solid var(--green);
-  padding:14px;border-radius:8px;
-  font-size:14px;line-height:1.5;margin-top:16px;
+  background: #fff0d5;
+  color: #75420d;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  text-align: center;
+  margin-top: 18px;
+  line-height: 1.5;
 }
-.note {font-size:12px;color:var(--muted);line-height:1.5}
-footer {
-  background:#430818;color:white;
-  text-align:center;padding:24px;
+
+.footer {
+  text-align: center;
+  padding: 15px;
+  background: #f4eadb;
+  color: #6b2638;
+  font-size: 12px;
 }
-#student-dashboard {display:none}
-#logoutButton {margin-top:20px}
-@media(max-width:720px) {
-  .hero {grid-template-columns:1fr}
-  .grid {grid-template-columns:1fr 1fr}
-  form {grid-template-columns:1fr}
-}
-@media(max-width:460px) {
-  .grid {grid-template-columns:1fr}
-}
+
 </style>
 </head>
 
 <body>
 
-<header>
-  <div class="brand">
+<div class="container">
+
+  <div class="header">
     <div class="logo">✦</div>
-    <div>
-      <h1>TWINKLE STAR</h1>
-      <p>ENGLISH HIGH SCHOOL · PALGHAR, MAHARASHTRA</p>
-    </div>
-  </div>
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#about">About</a>
-    <a href="#services">Facilities</a>
-    <a href="#login">Login</a>
-    <a href="#student-registration">Registration</a>
-    <a href="#notices">Notices</a>
-  </nav>
-</header>
-
-<main>
-
-<section class="hero" id="home">
-  <div>
-    <p><b>LEARN · GROW · SHINE</b></p>
-    <h2>A bright future starts with a little
-      <span style="color:#6b1028">spark.</span>
-    </h2>
-    <p>
-      Welcome to Twinkle Star English High School.
-      Explore school information, learning resources
-      and important updates in one place.
-    </p>
-    <div class="actions">
-      <a class="btn" href="#login">Portal Login</a>
-      <a class="btn secondary" href="#about">Discover Our School</a>
-    </div>
+    <h1>TWINKLE STAR</h1>
+    <p>ENGLISH HIGH SCHOOL</p>
+    <p>Palghar, Maharashtra</p>
   </div>
 
-  <div class="hero-card">
-    <div style="font-size:46px">🌟</div>
-    <h3>Welcome to our school</h3>
-    <p>ज्ञान · अनुशासन · प्रगति<br>
-    Knowledge · Discipline · Progress</p>
-  </div>
-</section>
+  <div class="content">
 
-<section id="about">
-  <div class="section-title">
-    <h2>About Our School</h2>
-    <p>Twinkle Star English High School · Palghar, Maharashtra</p>
-  </div>
-  <div class="tile">
-    <p>
-      We aim to provide a supportive learning environment
-      where students can build knowledge, confidence
-      and good values.
-    </p>
-  </div>
-</section>
+    <h2>Welcome Back</h2>
 
-<section id="services">
-  <div class="section-title">
-    <h2>School Portal</h2>
-    <p>Useful services for students and parents</p>
-  </div>
-
-  <div class="grid">
-    <div class="tile">
-      <div>📝</div><h3>Admissions</h3>
-      <p>Admission information and required documents.</p>
-    </div>
-    <div class="tile">
-      <div>💳</div><h3>Fees</h3>
-      <p>Fee information and payment support.</p>
-    </div>
-    <div class="tile">
-      <div>📅</div><h3>Attendance</h3>
-      <p>Attendance access for approved students.</p>
-    </div>
-    <div class="tile">
-      <div>📘</div><h3>Results</h3>
-      <p>Report-card access for approved accounts.</p>
-    </div>
-    <div class="tile" id="notices">
-      <div>📢</div><h3>Notices</h3>
-      <p>School announcements and updates.</p>
-    </div>
-    <div class="tile">
-      <div>🌟</div><h3>Student Portal</h3>
-      <p>Secure student account access.</p>
-    </div>
-  </div>
-</section>
-
-<section id="login">
-  <div class="section-title">
-    <h2>School Login</h2>
-    <p>Student Portal</p>
-  </div>
-
-  <div class="login-wrap">
     <div class="tabs">
-      <button class="tab" type="button">Student</button>
+      <button id="studentTab"
+        class="active"
+        onclick="selectLogin('student')">
+        Student
+      </button>
+
+      <button id="adminTab"
+        onclick="selectLogin('admin')">
+        Admin
+      </button>
     </div>
 
     <form id="loginForm">
-      <label>Mobile Number
-        <input id="phoneNumber" type="tel"
-          value="+91" placeholder="+91XXXXXXXXXX"
-          autocomplete="tel" required>
-      </label>
 
-      <label>One-Time Password (OTP)
-        <input id="otpCode" type="text"
-          inputmode="numeric"
-          autocomplete="one-time-code"
-          placeholder="Enter OTP" maxlength="6">
-      </label>
+      <label id="idLabel">Student ID</label>
 
-      <div id="recaptcha-container"
-        style="grid-column:1/-1"></div>
+      <input
+        type="text"
+        id="userId"
+        placeholder="Enter Student ID"
+        autocomplete="off"
+        required>
 
-      <button class="btn" id="sendOtpButton" type="button">
-        Send OTP
+      <label>Password</label>
+
+      <div class="password-box">
+        <input
+          type="password"
+          id="password"
+          placeholder="Enter Password"
+          required>
+
+        <button
+          type="button"
+          class="show-btn"
+          onclick="togglePassword()">
+          Show
+        </button>
+      </div>
+
+      <button class="login-btn" type="submit">
+        Login
       </button>
 
-      <button class="btn secondary"
-        id="verifyOtpButton" type="button">
-        Verify OTP
-      </button>
     </form>
 
-    <div class="notice" id="loginMessage" role="status">
-      Login using your approved student phone number.
+    <div class="notice">
+      Demo preview only. Login authentication is not connected yet.
+      Do not enter real school credentials.
     </div>
 
-    <p class="note">
-      Phone OTP verifies a phone number. School approval
-      is separately required for student-record access.
-    </p>
-  </div>
-</section>
-
-<section id="student-registration">
-  <div class="section-title">
-    <h2>Student Registration</h2>
-    <p>Registration form preview</p>
   </div>
 
-  <div class="login-wrap">
-    <form id="registrationForm">
-      <label>Student Name
-        <input id="regName" type="text"
-          placeholder="Enter student name" required>
-      </label>
-
-      <label>Standard
-        <select id="regStandard" required>
-          <option value="">Select standard</option>
-          <option>Nursery</option>
-          <option>Jr. KG</option>
-          <option>Sr. KG</option>
-          <option>1st</option><option>2nd</option>
-          <option>3rd</option><option>4th</option>
-          <option>5th</option><option>6th</option>
-          <option>7th</option><option>8th</option>
-          <option>9th</option><option>10th</option>
-        </select>
-      </label>
-
-      <label>Division
-        <select id="regDivision" required>
-          <option value="">Select division</option>
-          <option>A</option><option>B</option><option>C</option>
-        </select>
-      </label>
-
-      <label>Parent / Guardian Mobile Number
-        <input id="regMobile" type="tel"
-          inputmode="numeric"
-          placeholder="10-digit mobile number"
-          pattern="[0-9]{10}" required>
-      </label>
-
-      <button class="btn" type="submit">
-        Preview Registration
-      </button>
-    </form>
-
-    <div class="notice" id="registrationMessage">
-      Preview only: no student information is saved or sent.
-    </div>
-    <p class="note">
-      Real student registration requires school approval.
-    </p>
-  </div>
-</section>
-
-<!-- STUDENT DASHBOARD -->
-<section id="student-dashboard">
-  <div class="section-title">
-    <h2>Student Dashboard</h2>
-    <p>Welcome to your student account</p>
+  <div class="footer">
+    © 2026 Twinkle Star English High School
+    <br>All Rights Reserved
   </div>
 
-  <div class="grid">
-    <div class="tile">
-      <div>👤</div>
-      <h3>My Profile</h3>
-      <p>Name: <span id="studentName">Loading...</span></p>
-      <p>Standard: <span id="studentStandard">Loading...</span></p>
-      <p>Division: <span id="studentDivision">Loading...</span></p>
-    </div>
-
-    <div class="tile">
-      <div>📅</div>
-      <h3>My Attendance</h3>
-      <p id="studentAttendance">Not added yet</p>
-    </div>
-
-    <div class="tile">
-      <div>📘</div>
-      <h3>My Results</h3>
-      <p id="studentResults">Not added yet</p>
-    </div>
-
-    <div class="tile">
-      <div>💳</div>
-      <h3>My Fees</h3>
-      <p id="studentFees">Not added yet</p>
-    </div>
-
-    <div class="tile">
-      <div>📢</div>
-      <h3>School Notices</h3>
-      <p id="studentNotices">No notices available</p>
-    </div>
-  </div>
-
-  <div class="notice">
-    You are viewing the student record linked to your
-    approved Firebase account.
-  </div>
-
-  <button class="btn" id="logoutButton" type="button">
-    Logout
-  </button>
-</section>
-
-</main>
-
-<footer>
-  <p><b>TWINKLE STAR ENGLISH HIGH SCHOOL</b></p>
-  <p>Palghar, Maharashtra, India</p>
-</footer>
-
-<!-- FIREBASE SDK -->
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+</div>
 
 <script>
-const firebaseConfig = {
-  apiKey: "AIzaSyDm6ts72KnW-TiazZIwGaBtN91ajAIxUa8",
-  authDomain: "twinkle-star-school-77a50.firebaseapp.com",
-  projectId: "twinkle-star-school-77a50",
-  storageBucket: "twinkle-star-school-77a50.firebasestorage.app",
-  messagingSenderId: "979642625665",
-  appId: "1:979642625665:web:a436ae009d1f12391a6780"
-};
 
-firebase.initializeApp(firebaseConfig);
+let loginType = "student";
 
-const auth = firebase.auth();
-const db = firebase.firestore();
+function selectLogin(type) {
 
-auth.useDeviceLanguage();
+  loginType = type;
 
-let confirmationResult = null;
-let recaptchaVerifier = null;
+  const studentTab = document.getElementById("studentTab");
+  const adminTab = document.getElementById("adminTab");
+  const idLabel = document.getElementById("idLabel");
+  const userId = document.getElementById("userId");
 
-const message = document.getElementById("loginMessage");
-const dashboard = document.getElementById("student-dashboard");
-const loginSection = document.getElementById("login");
+  studentTab.classList.toggle("active", type === "student");
+  adminTab.classList.toggle("active", type === "admin");
 
-function showMessage(text) {
-  message.textContent = text;
-}
-
-function setupRecaptcha() {
-  if (!recaptchaVerifier) {
-    recaptchaVerifier = new firebase.auth.RecaptchaVerifier(
-      "recaptcha-container",
-      { size: "normal" }
-    );
-  }
-
-  return recaptchaVerifier.render();
-}
-
-// SEND OTP
-document.getElementById("sendOtpButton")
-.addEventListener("click", async () => {
-
-  const phone = document.getElementById("phoneNumber")
-    .value.trim();
-
-  if (!/^\+[1-9]\d{7,14}$/.test(phone)) {
-    showMessage(
-      "Enter a valid phone number with country code. Example: +919876543210"
-    );
-    return;
-  }
-
-  try {
-    showMessage("Preparing OTP verification...");
-
-    await setupRecaptcha();
-
-    confirmationResult =
-      await auth.signInWithPhoneNumber(phone, recaptchaVerifier);
-
-    showMessage("OTP sent. Enter the 6-digit code.");
-
-  } catch (error) {
-    showMessage("Could not send OTP: " + error.message);
-
-    if (recaptchaVerifier) {
-      recaptchaVerifier.clear();
-      recaptchaVerifier = null;
-    }
-  }
-});
-
-// VERIFY OTP
-document.getElementById("verifyOtpButton")
-.addEventListener("click", async () => {
-
-  const code = document.getElementById("otpCode")
-    .value.trim();
-
-  if (!confirmationResult) {
-    showMessage("First tap Send OTP.");
-    return;
-  }
-
-  if (!/^\d{6}$/.test(code)) {
-    showMessage("Enter the 6-digit OTP.");
-    return;
-  }
-
-  try {
-    showMessage("Verifying OTP...");
-
-    await confirmationResult.confirm(code);
-
-    document.getElementById("otpCode").value = "";
-
-    showMessage("Phone verified. Checking student approval...");
-
-  } catch (error) {
-    showMessage("OTP verification failed: " + error.message);
-  }
-});
-
-// CHECK STUDENT APPROVAL AND LOAD FIRESTORE RECORD
-async function loadStudentDashboard(user) {
-
-  dashboard.style.display = "none";
-
-  try {
-    showMessage("Checking your student account...");
-
-    // Exact document lookup by Firebase Authentication UID
-    const studentRef = db
-      .collection("Students_demo")
-      .doc(user.uid);
-
-    const studentSnapshot = await studentRef.get();
-
-    if (!studentSnapshot.exists) {
-      await auth.signOut();
-      showMessage(
-        "Student record not found. Please contact your school administrator."
-      );
-      return;
-    }
-
-    const student = studentSnapshot.data();
-
-    if (student.active !== true) {
-      await auth.signOut();
-      showMessage(
-        "Your student account is not approved yet. Contact your school administrator."
-      );
-      return;
-    }
-
-    // Display student data safely
-    document.getElementById("studentName").textContent =
-      student.name || "Not added";
-
-    document.getElementById("studentStandard").textContent =
-      student.standard || "Not added";
-
-    document.getElementById("studentDivision").textContent =
-      student.division || "Not added";
-
-    document.getElementById("studentAttendance").textContent =
-      student.attendance || "Not added yet";
-
-    document.getElementById("studentResults").textContent =
-      student.results || "Not added yet";
-
-    document.getElementById("studentFees").textContent =
-      student.fees || "Not added yet";
-
-    document.getElementById("studentNotices").textContent =
-      student.notices || "No notices available";
-
-    loginSection.style.display = "none";
-    dashboard.style.display = "block";
-
-    dashboard.scrollIntoView({ behavior: "smooth" });
-
-    showMessage("Student account approved.");
-
-  } catch (error) {
-    console.error(error);
-
-    await auth.signOut();
-
-    showMessage(
-      "Could not load student record. Check Firebase settings and security rules. " +
-      error.message
-    );
-  }
-}
-
-// AUTHENTICATION STATE
-auth.onAuthStateChanged(async (user) => {
-
-  if (user) {
-    await loadStudentDashboard(user);
+  if (type === "student") {
+    idLabel.textContent = "Student ID";
+    userId.placeholder = "Enter Student ID";
   } else {
-    dashboard.style.display = "none";
-    loginSection.style.display = "block";
+    idLabel.textContent = "Admin ID";
+    userId.placeholder = "Enter Admin ID";
   }
 
-});
+  document.getElementById("loginForm").reset();
+}
 
-// LOGOUT
-document.getElementById("logoutButton")
-.addEventListener("click", async () => {
+function togglePassword() {
 
-  try {
-    await auth.signOut();
+  const password = document.getElementById("password");
+  const button = document.querySelector(".show-btn");
 
-    dashboard.style.display = "none";
-    loginSection.style.display = "block";
-
-    showMessage("You have been logged out successfully.");
-
-    loginSection.scrollIntoView({ behavior: "smooth" });
-
-  } catch (error) {
-    showMessage("Logout failed: " + error.message);
+  if (password.type === "password") {
+    password.type = "text";
+    button.textContent = "Hide";
+  } else {
+    password.type = "password";
+    button.textContent = "Show";
   }
-});
+}
 
-// REGISTRATION PREVIEW ONLY
-document.getElementById("registrationForm")
-.addEventListener("submit", (event) => {
+document.getElementById("loginForm").addEventListener(
+  "submit",
+  function(event) {
+    event.preventDefault();
 
-  event.preventDefault();
-
-  document.getElementById("registrationMessage").textContent =
-    "Preview only: no student information was saved or sent.";
-
-  document.getElementById("registrationForm").reset();
-});
+    alert(
+      "Login system is not connected yet. " +
+      "Please wait for secure Firebase authentication setup."
+    );
+  }
+);
 
 </script>
 
