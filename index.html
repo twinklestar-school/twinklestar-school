@@ -7,304 +7,210 @@
 <title>Twinkle Star English High School</title>
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: Arial, sans-serif;
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{
+ min-height:100vh;display:flex;align-items:center;justify-content:center;
+ padding:20px;background:linear-gradient(135deg,#350713,#761b35,#26040e)
 }
-
-body {
-  min-height: 100vh;
-  background: linear-gradient(135deg, #350713, #761b35, #26040e);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
+.container{
+ width:100%;max-width:430px;background:#fffaf2;border-radius:22px;
+ overflow:hidden;box-shadow:0 15px 50px #16000880
 }
-
-.container {
-  width: 100%;
-  max-width: 430px;
-  background: #fffaf2;
-  border-radius: 22px;
-  overflow: hidden;
-  box-shadow: 0 15px 50px #16000880;
+.header{
+ background:#570e25;color:white;text-align:center;padding:30px 20px;
+ border-bottom:4px solid #d5ad55
 }
-
-.header {
-  background: #570e25;
-  color: #fff;
-  text-align: center;
-  padding: 30px 20px;
-  border-bottom: 4px solid #d5ad55;
+.logo{
+ width:65px;height:65px;border:2px solid #e6c36e;border-radius:50%;
+ margin:0 auto 12px;display:grid;place-items:center;color:#e6c36e;font-size:32px
 }
-
-.logo {
-  width: 65px;
-  height: 65px;
-  border: 2px solid #e6c36e;
-  border-radius: 50%;
-  margin: auto auto 12px;
-  display: grid;
-  place-items: center;
-  color: #e6c36e;
-  font-size: 32px;
+.header h1{font-size:22px;color:#f1d58c}
+.header p{margin-top:8px;font-size:13px}
+.content{padding:28px 25px}
+h2{text-align:center;color:#570e25;margin-bottom:20px}
+.tabs{display:flex;gap:10px;margin-bottom:25px}
+.tabs button{
+ flex:1;padding:13px;border:1px solid #8a314b;background:white;
+ color:#570e25;border-radius:10px;font-weight:bold;cursor:pointer
 }
-
-.header h1 {
-  font-size: 22px;
-  color: #f1d58c;
+.tabs button.active{background:#570e25;color:#f1d58c}
+label{display:block;color:#570e25;font-weight:bold;margin:15px 0 8px}
+input{
+ width:100%;padding:14px;border:1px solid #d4c4b0;border-radius:9px;
+ outline:none;font-size:15px;background:white
 }
-
-.header p {
-  margin-top: 8px;
-  font-size: 13px;
+input:focus{border-color:#a77b28}
+.password-box{position:relative}
+.password-box input{padding-right:75px}
+.show-btn{
+ position:absolute;right:10px;top:50%;transform:translateY(-50%);
+ border:0;background:none;color:#781c37;font-weight:bold;cursor:pointer
 }
-
-.content {
-  padding: 28px 25px;
+.login-btn{
+ width:100%;padding:15px;margin-top:25px;background:#650f2a;color:#f3d58b;
+ border:2px solid #d5ad55;border-radius:10px;font-size:16px;font-weight:bold;
+ cursor:pointer
 }
-
-.content h2 {
-  text-align: center;
-  color: #570e25;
-  margin-bottom: 20px;
+.login-btn:disabled{opacity:.6;cursor:not-allowed}
+.notice{
+ background:#fff0d5;color:#75420d;padding:12px;border-radius:8px;
+ font-size:12px;text-align:center;margin-top:18px;line-height:1.5
 }
-
-.tabs {
-  display: flex;
-  gap: 10px;
-  margin-bottom: 25px;
+.message{margin-top:15px;text-align:center;font-size:14px;line-height:1.5}
+.dashboard{display:none;text-align:center;padding:20px;color:#570e25}
+.dashboard button{
+ margin-top:20px;padding:12px 25px;background:#650f2a;
+ color:#f3d58b;border:0;border-radius:8px
 }
-
-.tabs button {
-  flex: 1;
-  padding: 13px;
-  border: 1px solid #8a314b;
-  background: white;
-  color: #570e25;
-  border-radius: 10px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.tabs button.active {
-  background: #570e25;
-  color: #f1d58c;
-}
-
-label {
-  display: block;
-  color: #570e25;
-  font-weight: bold;
-  margin: 15px 0 8px;
-}
-
-input {
-  width: 100%;
-  padding: 14px;
-  border: 1px solid #d4c4b0;
-  border-radius: 9px;
-  outline: none;
-  font-size: 15px;
-  background: white;
-}
-
-input:focus {
-  border-color: #a77b28;
-  box-shadow: 0 0 0 2px #d5ad5530;
-}
-
-.password-box {
-  position: relative;
-}
-
-.password-box input {
-  padding-right: 75px;
-}
-
-.show-btn {
-  position: absolute;
-  right: 10px;
-  top: 50%;
-  transform: translateY(-50%);
-  border: none;
-  background: none;
-  color: #781c37;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.login-btn {
-  width: 100%;
-  padding: 15px;
-  margin-top: 25px;
-  background: #650f2a;
-  color: #f3d58b;
-  border: 2px solid #d5ad55;
-  border-radius: 10px;
-  font-size: 16px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.login-btn:active {
-  transform: scale(.98);
-}
-
-.notice {
-  background: #fff0d5;
-  color: #75420d;
-  padding: 12px;
-  border-radius: 8px;
-  font-size: 12px;
-  text-align: center;
-  margin-top: 18px;
-  line-height: 1.5;
-}
-
-.footer {
-  text-align: center;
-  padding: 15px;
-  background: #f4eadb;
-  color: #6b2638;
-  font-size: 12px;
-}
-
+.footer{text-align:center;padding:15px;background:#f4eadb;color:#6b2638;font-size:12px}
 </style>
 </head>
 
 <body>
-
 <div class="container">
 
-  <div class="header">
-    <div class="logo">✦</div>
-    <h1>TWINKLE STAR</h1>
-    <p>ENGLISH HIGH SCHOOL</p>
-    <p>Palghar, Maharashtra</p>
+ <div class="header">
+  <div class="logo">✦</div>
+  <h1>TWINKLE STAR</h1>
+  <p>ENGLISH HIGH SCHOOL</p>
+  <p>Palghar, Maharashtra</p>
+ </div>
+
+ <div class="content" id="loginSection">
+  <h2>Welcome Back</h2>
+
+  <div class="tabs">
+   <button id="studentTab" class="active" type="button"
+    onclick="selectLogin('student')">Student</button>
+   <button id="adminTab" type="button"
+    onclick="selectLogin('admin')">Admin</button>
   </div>
 
-  <div class="content">
+  <form id="loginForm">
+   <label id="idLabel">Student ID</label>
+   <input id="userId" type="text" placeholder="Enter Student ID"
+    autocomplete="username" required>
 
-    <h2>Welcome Back</h2>
+   <label>Password</label>
+   <div class="password-box">
+    <input id="password" type="password" placeholder="Enter Password"
+     autocomplete="current-password" required>
+    <button class="show-btn" type="button"
+     onclick="togglePassword()">Show</button>
+   </div>
 
-    <div class="tabs">
-      <button id="studentTab"
-        class="active"
-        onclick="selectLogin('student')">
-        Student
-      </button>
+   <button class="login-btn" id="loginButton" type="submit">
+    Login
+   </button>
+  </form>
 
-      <button id="adminTab"
-        onclick="selectLogin('admin')">
-        Admin
-      </button>
-    </div>
-
-    <form id="loginForm">
-
-      <label id="idLabel">Student ID</label>
-
-      <input
-        type="text"
-        id="userId"
-        placeholder="Enter Student ID"
-        autocomplete="off"
-        required>
-
-      <label>Password</label>
-
-      <div class="password-box">
-        <input
-          type="password"
-          id="password"
-          placeholder="Enter Password"
-          required>
-
-        <button
-          type="button"
-          class="show-btn"
-          onclick="togglePassword()">
-          Show
-        </button>
-      </div>
-
-      <button class="login-btn" type="submit">
-        Login
-      </button>
-
-    </form>
-
-    <div class="notice">
-      Demo preview only. Login authentication is not connected yet.
-      Do not enter real school credentials.
-    </div>
-
+  <div class="notice">
+   Demo account testing only. Real student records and Admin access
+   are not enabled yet.
   </div>
+  <div class="message" id="message" role="status"></div>
+ </div>
 
-  <div class="footer">
-    © 2026 Twinkle Star English High School
-    <br>All Rights Reserved
-  </div>
+ <div class="dashboard" id="dashboard">
+  <h2>Demo Student Login Successful!</h2>
+  <p>Firebase authentication is working.</p>
+  <p id="studentName"></p>
+  <p>No real student records are loaded in this demo.</p>
+  <button type="button" onclick="logout()">Logout</button>
+ </div>
 
+ <div class="footer">
+  © 2026 Twinkle Star English High School
+  <br>All Rights Reserved
+ </div>
 </div>
 
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+
 <script>
+// Replace YOUR_API_KEY with the apiKey from Firebase Project Settings.
+const firebaseConfig = {
+ apiKey: "YOUR_API_KEY",
+ authDomain: "twinkle-star-school-77a50.firebaseapp.com",
+ projectId: "twinkle-star-school-77a50",
+ storageBucket: "twinkle-star-school-77a50.firebasestorage.app",
+ messagingSenderId: "979642625665",
+ appId: "1:979642625665:web:a436ae009d1f12391a6780"
+};
+
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
 
 let loginType = "student";
 
-function selectLogin(type) {
-
-  loginType = type;
-
-  const studentTab = document.getElementById("studentTab");
-  const adminTab = document.getElementById("adminTab");
-  const idLabel = document.getElementById("idLabel");
-  const userId = document.getElementById("userId");
-
-  studentTab.classList.toggle("active", type === "student");
-  adminTab.classList.toggle("active", type === "admin");
-
-  if (type === "student") {
-    idLabel.textContent = "Student ID";
-    userId.placeholder = "Enter Student ID";
-  } else {
-    idLabel.textContent = "Admin ID";
-    userId.placeholder = "Enter Admin ID";
-  }
-
-  document.getElementById("loginForm").reset();
+function selectLogin(type){
+ loginType = type;
+ document.getElementById("studentTab").classList.toggle("active",type==="student");
+ document.getElementById("adminTab").classList.toggle("active",type==="admin");
+ document.getElementById("idLabel").textContent =
+  type==="student" ? "Student ID" : "Admin ID";
+ document.getElementById("userId").placeholder =
+  type==="student" ? "Enter Student ID" : "Enter Admin ID";
+ document.getElementById("message").textContent = "";
+ document.getElementById("loginForm").reset();
 }
 
-function togglePassword() {
-
-  const password = document.getElementById("password");
-  const button = document.querySelector(".show-btn");
-
-  if (password.type === "password") {
-    password.type = "text";
-    button.textContent = "Hide";
-  } else {
-    password.type = "password";
-    button.textContent = "Show";
-  }
+function togglePassword(){
+ const p=document.getElementById("password");
+ const b=document.querySelector(".show-btn");
+ p.type=p.type==="password"?"text":"password";
+ b.textContent=p.type==="password"?"Show":"Hide";
 }
 
-document.getElementById("loginForm").addEventListener(
-  "submit",
-  function(event) {
-    event.preventDefault();
+document.getElementById("loginForm").addEventListener("submit",async function(e){
+ e.preventDefault();
 
-    alert(
-      "Login system is not connected yet. " +
-      "Please wait for secure Firebase authentication setup."
-    );
-  }
-);
+ const id=document.getElementById("userId").value.trim();
+ const password=document.getElementById("password").value;
+ const message=document.getElementById("message");
+ const button=document.getElementById("loginButton");
 
+ message.textContent="";
+ 
+ // Admin login is intentionally blocked until secure role authorization exists.
+ if(loginType==="admin"){
+  message.textContent="Admin login is not enabled yet. Secure admin authorization is required.";
+  return;
+ }
+
+ // This is a hardcoded demo-only mapping, not suitable for real student accounts.
+ if(id.toUpperCase()!=="TSDEMO"){
+  message.textContent="For this test, use the demo Student ID: TSDEMO.";
+  return;
+ }
+
+ button.disabled=true;
+ button.textContent="Checking...";
+
+ try{
+  const result=await auth.signInWithEmailAndPassword(
+   "tsdemo@example.com",password
+  );
+
+  document.getElementById("loginSection").style.display="none";
+  document.getElementById("dashboard").style.display="block";
+  document.getElementById("studentName").textContent="Demo ID: TSDEMO";
+
+ }catch(error){
+  message.textContent="Login failed. Check the demo password and Firebase setup.";
+ }finally{
+  button.disabled=false;
+  button.textContent="Login";
+ }
+});
+
+async function logout(){
+ await auth.signOut();
+ document.getElementById("dashboard").style.display="none";
+ document.getElementById("loginSection").style.display="block";
+ document.getElementById("loginForm").reset();
+}
 </script>
-
 </body>
 </html>
