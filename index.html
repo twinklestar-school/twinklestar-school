@@ -7,210 +7,202 @@
 <title>Twinkle Star English High School</title>
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+*{box-sizing:border-box}
 body{
- min-height:100vh;display:flex;align-items:center;justify-content:center;
- padding:20px;background:linear-gradient(135deg,#350713,#761b35,#26040e)
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#fff8f0;
+ color:#35101b;
+ min-height:100vh;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ padding:20px;
 }
 .container{
- width:100%;max-width:430px;background:#fffaf2;border-radius:22px;
- overflow:hidden;box-shadow:0 15px 50px #16000880
-}
-.header{
- background:#570e25;color:white;text-align:center;padding:30px 20px;
- border-bottom:4px solid #d5ad55
+ width:100%;
+ max-width:460px;
+ background:white;
+ border-radius:18px;
+ padding:28px;
+ box-shadow:0 8px 30px #0002;
 }
 .logo{
- width:65px;height:65px;border:2px solid #e6c36e;border-radius:50%;
- margin:0 auto 12px;display:grid;place-items:center;color:#e6c36e;font-size:32px
+ width:65px;height:65px;
+ margin:auto;
+ border-radius:50%;
+ background:#6b1028;
+ color:#f3cf77;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:34px;
 }
-.header h1{font-size:22px;color:#f1d58c}
-.header p{margin-top:8px;font-size:13px}
-.content{padding:28px 25px}
-h2{text-align:center;color:#570e25;margin-bottom:20px}
-.tabs{display:flex;gap:10px;margin-bottom:25px}
-.tabs button{
- flex:1;padding:13px;border:1px solid #8a314b;background:white;
- color:#570e25;border-radius:10px;font-weight:bold;cursor:pointer
+h2{text-align:center;color:#6b1028;margin-bottom:5px}
+.subtitle{text-align:center;color:#777;font-size:14px}
+.roles{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:8px;
+ margin:25px 0;
 }
-.tabs button.active{background:#570e25;color:#f1d58c}
-label{display:block;color:#570e25;font-weight:bold;margin:15px 0 8px}
+.role{
+ padding:13px 5px;
+ border:1px solid #ddd;
+ border-radius:10px;
+ background:white;
+ color:#6b1028;
+ font-weight:bold;
+ cursor:pointer;
+}
+.role.active{
+ background:#6b1028;
+ color:white;
+ border-color:#6b1028;
+}
+label{display:block;margin:15px 0 7px;font-weight:bold}
 input{
- width:100%;padding:14px;border:1px solid #d4c4b0;border-radius:9px;
- outline:none;font-size:15px;background:white
+ width:100%;
+ padding:13px;
+ border:1px solid #ccc;
+ border-radius:9px;
+ font-size:16px;
 }
-input:focus{border-color:#a77b28}
-.password-box{position:relative}
-.password-box input{padding-right:75px}
-.show-btn{
- position:absolute;right:10px;top:50%;transform:translateY(-50%);
- border:0;background:none;color:#781c37;font-weight:bold;cursor:pointer
+.password-box{display:flex;gap:7px}
+.password-box input{flex:1;min-width:0}
+.show{
+ border:0;
+ border-radius:8px;
+ padding:0 12px;
+ background:#eee;
+ cursor:pointer;
 }
-.login-btn{
- width:100%;padding:15px;margin-top:25px;background:#650f2a;color:#f3d58b;
- border:2px solid #d5ad55;border-radius:10px;font-size:16px;font-weight:bold;
- cursor:pointer
+.login{
+ width:100%;
+ padding:14px;
+ margin-top:22px;
+ border:0;
+ border-radius:9px;
+ background:#6b1028;
+ color:white;
+ font-size:17px;
+ font-weight:bold;
+ cursor:pointer;
 }
-.login-btn:disabled{opacity:.6;cursor:not-allowed}
-.notice{
- background:#fff0d5;color:#75420d;padding:12px;border-radius:8px;
- font-size:12px;text-align:center;margin-top:18px;line-height:1.5
+.login:active{opacity:.8}
+#message{
+ margin-top:16px;
+ padding:12px;
+ border-radius:8px;
+ background:#fff4df;
+ color:#6b1028;
+ font-size:14px;
+ line-height:1.5;
+ display:none;
 }
-.message{margin-top:15px;text-align:center;font-size:14px;line-height:1.5}
-.dashboard{display:none;text-align:center;padding:20px;color:#570e25}
-.dashboard button{
- margin-top:20px;padding:12px 25px;background:#650f2a;
- color:#f3d58b;border:0;border-radius:8px
+.footer{
+ text-align:center;
+ color:#888;
+ font-size:12px;
+ margin-top:22px;
 }
-.footer{text-align:center;padding:15px;background:#f4eadb;color:#6b2638;font-size:12px}
 </style>
 </head>
 
 <body>
 <div class="container">
 
- <div class="header">
-  <div class="logo">✦</div>
-  <h1>TWINKLE STAR</h1>
-  <p>ENGLISH HIGH SCHOOL</p>
-  <p>Palghar, Maharashtra</p>
+ <div class="logo">✦</div>
+
+ <h2>Twinkle Star</h2>
+ <p class="subtitle">English High School</p>
+
+ <div class="roles">
+  <button class="role active" onclick="chooseRole('Student',this)">Student</button>
+  <button class="role" onclick="chooseRole('Teacher',this)">Teacher</button>
+  <button class="role" onclick="chooseRole('Admin',this)">Admin</button>
  </div>
 
- <div class="content" id="loginSection">
-  <h2>Welcome Back</h2>
+ <h3 id="loginTitle">Student Login</h3>
 
-  <div class="tabs">
-   <button id="studentTab" class="active" type="button"
-    onclick="selectLogin('student')">Student</button>
-   <button id="adminTab" type="button"
-    onclick="selectLogin('admin')">Admin</button>
+ <form id="loginForm">
+  <label id="idLabel">Student ID</label>
+  <input id="userId" type="text"
+   placeholder="Enter Student ID" required>
+
+  <label>Password</label>
+  <div class="password-box">
+   <input id="password" type="password"
+    placeholder="Enter Password" required>
+   <button class="show" type="button"
+    onclick="togglePassword()">Show</button>
   </div>
 
-  <form id="loginForm">
-   <label id="idLabel">Student ID</label>
-   <input id="userId" type="text" placeholder="Enter Student ID"
-    autocomplete="username" required>
+  <button class="login" type="submit">Login</button>
+ </form>
 
-   <label>Password</label>
-   <div class="password-box">
-    <input id="password" type="password" placeholder="Enter Password"
-     autocomplete="current-password" required>
-    <button class="show-btn" type="button"
-     onclick="togglePassword()">Show</button>
-   </div>
-
-   <button class="login-btn" id="loginButton" type="submit">
-    Login
-   </button>
-  </form>
-
-  <div class="notice">
-   Demo account testing only. Real student records and Admin access
-   are not enabled yet.
-  </div>
-  <div class="message" id="message" role="status"></div>
- </div>
-
- <div class="dashboard" id="dashboard">
-  <h2>Demo Student Login Successful!</h2>
-  <p>Firebase authentication is working.</p>
-  <p id="studentName"></p>
-  <p>No real student records are loaded in this demo.</p>
-  <button type="button" onclick="logout()">Logout</button>
- </div>
+ <div id="message"></div>
 
  <div class="footer">
-  © 2026 Twinkle Star English High School
-  <br>All Rights Reserved
+  © Twinkle Star English High School
  </div>
 </div>
 
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-
 <script>
-// Replace YOUR_API_KEY with the apiKey from Firebase Project Settings.
-const firebaseConfig = {
- apiKey: "AIzaSyDm6ts72KnW-TiazZIwGaBtN91ajAIxUa8"
- authDomain: "twinkle-star-school-77a50.firebaseapp.com",
- projectId: "twinkle-star-school-77a50",
- storageBucket: "twinkle-star-school-77a50.firebasestorage.app",
- messagingSenderId: "979642625665",
- appId: "1:979642625665:web:a436ae009d1f12391a6780"
-};
+let selectedRole = "Student";
 
-firebase.initializeApp(firebaseConfig);
-const auth = firebase.auth();
+function chooseRole(role,button){
+ selectedRole = role;
 
-let loginType = "student";
+ document.querySelectorAll(".role").forEach(b=>{
+  b.classList.remove("active");
+ });
 
-function selectLogin(type){
- loginType = type;
- document.getElementById("studentTab").classList.toggle("active",type==="student");
- document.getElementById("adminTab").classList.toggle("active",type==="admin");
+ button.classList.add("active");
+
+ document.getElementById("loginTitle").textContent =
+  role + " Login";
+
  document.getElementById("idLabel").textContent =
-  type==="student" ? "Student ID" : "Admin ID";
+  role + " ID";
+
  document.getElementById("userId").placeholder =
-  type==="student" ? "Enter Student ID" : "Enter Admin ID";
- document.getElementById("message").textContent = "";
- document.getElementById("loginForm").reset();
+  "Enter " + role + " ID";
+
+ document.getElementById("message").style.display="none";
 }
 
 function togglePassword(){
  const p=document.getElementById("password");
- const b=document.querySelector(".show-btn");
- p.type=p.type==="password"?"text":"password";
- b.textContent=p.type==="password"?"Show":"Hide";
+ const b=document.querySelector(".show");
+
+ if(p.type==="password"){
+  p.type="text";
+  b.textContent="Hide";
+ }else{
+  p.type="password";
+  b.textContent="Show";
+ }
 }
 
-document.getElementById("loginForm").addEventListener("submit",async function(e){
- e.preventDefault();
+document.getElementById("loginForm").addEventListener(
+ "submit",function(event){
+  event.preventDefault();
 
- const id=document.getElementById("userId").value.trim();
- const password=document.getElementById("password").value;
- const message=document.getElementById("message");
- const button=document.getElementById("loginButton");
+  const id=document.getElementById("userId").value.trim();
+  const password=document.getElementById("password").value;
+  const msg=document.getElementById("message");
 
- message.textContent="";
- 
- // Admin login is intentionally blocked until secure role authorization exists.
- if(loginType==="admin"){
-  message.textContent="Admin login is not enabled yet. Secure admin authorization is required.";
-  return;
- }
+  if(!id || !password){
+   return;
+  }
 
- // This is a hardcoded demo-only mapping, not suitable for real student accounts.
- if(id.toUpperCase()!=="TSDEMO"){
-  message.textContent="For this test, use the demo Student ID: TSDEMO.";
-  return;
- }
-
- button.disabled=true;
- button.textContent="Checking...";
-
- try{
-  const result=await auth.signInWithEmailAndPassword(
-   "tsdemo@example.com",password
-  );
-
-  document.getElementById("loginSection").style.display="none";
-  document.getElementById("dashboard").style.display="block";
-  document.getElementById("studentName").textContent="Demo ID: TSDEMO";
-
- }catch(error){
-  message.textContent="Login failed. Check the demo password and Firebase setup.";
- }finally{
-  button.disabled=false;
-  button.textContent="Login";
- }
-});
-
-async function logout(){
- await auth.signOut();
- document.getElementById("dashboard").style.display="none";
- document.getElementById("loginSection").style.display="block";
- document.getElementById("loginForm").reset();
-}
+  msg.style.display="block";
+  msg.textContent =
+   selectedRole + " login is not connected yet. " +
+   "Secure account authentication and approval setup is required. " +
+   "No account has been logged in.";
+ });
 </script>
 </body>
 </html>
